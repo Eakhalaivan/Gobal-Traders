@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gt-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F294A" />
+      <stop offset="100%" stop-color="#071426" />
+    </linearGradient>
+    <linearGradient id="gt-gold" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Navy badge -->
+  <rect width="64" height="64" rx="16" fill="url(#gt-bg)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#1E3A5F" stroke-width="1.5" />
+
+  <!-- Globe -->
+  <circle cx="32" cy="32" r="16" stroke="url(#gt-gold)" stroke-width="3" />
+  <ellipse cx="32" cy="32" rx="7.5" ry="16" stroke="#FCD34D" stroke-width="2.2" />
+  <path d="M16.5 32h31M19.5 23.5h25M19.5 40.5h25" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- Top export arrow (pointing right) -->
+  <path
+    d="M17 13h22l-4.5-4.5M39 13l-4.5 4.5"
+    stroke="#38BDF8"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Bottom import arrow (pointing left) -->
+  <path
+    d="M47 51H25l4.5-4.5M25 51l4.5 4.5"
+    stroke="#FBBF24"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

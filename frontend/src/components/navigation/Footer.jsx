@@ -132,31 +132,6 @@ function Footer() {
 
         </div>
 
-        {/* Newsletter */}
-        <div className="mt-14 border-t border-gray-800 pt-10">
-          <div className="flex flex-col md:flex-row justify-between gap-6">
-
-            <div>
-              <h3 className="text-xl font-semibold">
-                Stay Connected With GlobalTrade
-              </h3>
-
-              <p className="text-gray-400 text-sm mt-2">
-                Get updates about international trade and business opportunities.
-              </p>
-            </div>
-
-            <Link
-              to="/#contact"
-              className="inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition"
-            >
-              Send an Enquiry
-              <ArrowRight size={18} />
-            </Link>
-
-          </div>
-        </div>
-
         {/* Bottom Footer */}
         <div className="border-t border-gray-800 mt-10 pt-7 flex flex-col md:flex-row justify-between items-center gap-4">
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -84,16 +85,21 @@ export function AnimatedHeading({
   className = "",
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const headingRef = useRef(null);
+  const isInView = useInView(headingRef, { once: true, amount: 0.1 });
+  const shouldShow = prefersReducedMotion || isInView;
   const isCentered = align === "center";
   const isDark = theme === "dark";
 
   return (
-    <div className={`${isCentered ? "mx-auto text-center" : ""} ${className}`}>
+    <div
+      ref={headingRef}
+      className={`${isCentered ? "mx-auto text-center" : ""} ${className}`}
+    >
       {eyebrow && (
         <motion.p
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          animate={shouldShow ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.45, ease: LUXURY_EASE }}
           className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] ${
             isDark ? "text-[#D6A84F]" : "text-[#244B80]"
@@ -105,10 +111,9 @@ export function AnimatedHeading({
 
       <div className="overflow-hidden">
         <motion.h2
-          initial={prefersReducedMotion ? false : { y: "105%", opacity: 0 }}
-          whileInView={{ y: "0%", opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: LUXURY_EASE }}
+          initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+          animate={shouldShow ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }}
+          transition={{ duration: 0.6, delay: 0.05, ease: LUXURY_EASE }}
           className={`font-editorial mt-3 text-3xl font-bold leading-tight sm:text-5xl ${
             isDark ? "text-white" : "text-[#101C35]"
           }`}
@@ -121,9 +126,8 @@ export function AnimatedHeading({
       <motion.span
         aria-hidden="true"
         initial={prefersReducedMotion ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7, delay: 0.12, ease: LUXURY_EASE }}
+        animate={shouldShow ? { scaleX: 1 } : { scaleX: 0 }}
+        transition={{ duration: 0.65, delay: 0.12, ease: LUXURY_EASE }}
         className={`mt-4 block h-[2px] w-16 rounded-full bg-gradient-to-r from-[#D6A84F] to-[#244B80] ${
           isCentered ? "mx-auto origin-center" : "origin-left"
         }`}
@@ -132,9 +136,8 @@ export function AnimatedHeading({
       {subtitle && (
         <motion.p
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.14, ease: LUXURY_EASE }}
+          animate={shouldShow ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.5, delay: 0.14, ease: LUXURY_EASE }}
           className={`mt-4 text-base leading-relaxed ${
             isDark ? "text-slate-300" : "text-slate-600"
           } ${isCentered ? "mx-auto max-w-2xl" : "max-w-2xl"}`}
@@ -162,7 +165,7 @@ export function RevealBlock({
     <motion.div
       initial={prefersReducedMotion ? false : { opacity: 0, y, x }}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
       className={className}
     >

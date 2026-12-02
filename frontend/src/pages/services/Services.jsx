@@ -2,6 +2,7 @@ import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
 import ServicesSection from "../../components/home/ServicesSection";
+import KVFreightServices from "../../components/services/KVFreightServices";
 import WhyChooseUsSection from "../../components/home/WhyChooseUsSection";
 import MagneticButton from "../../components/common/MagneticButton";
 
@@ -37,6 +38,7 @@ function Services() {
         </section>
 
         <ServicesSection />
+        <KVFreightServices />
         <WhyChooseUsSection />
       </main>
 

@@ -13,7 +13,6 @@ import {
   Ship,
   Truck,
 } from "lucide-react";
-import KVFreightServices from "../services/KVFreightServices";
 import { AnimatedHeading, TiltCard3D } from "../common/MotionPrimitives";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -173,9 +172,6 @@ function ServicesSection() {
           })}
         </div>
       </div>
-
-      {/* Scroll-Driven KV Freight Services Sequence */}
-      <KVFreightServices />
     </section>
   );
 }

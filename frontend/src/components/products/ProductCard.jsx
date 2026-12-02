@@ -1,101 +1,108 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { Check, MapPin, ShieldCheck, ShoppingCart, Star } from "lucide-react";
-import { addToCart } from "../../Redux/Slice/cartSlice";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight, Heart, Package, Star } from "lucide-react";
+import { useTradeStore } from "../../hooks/useTradeStore";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 function ProductCard({ product }) {
-  const dispatch = useDispatch();
-  const [added, setAdded] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { isWishlisted, toggleWishlist } = useTradeStore();
+  const wishlisted = isWishlisted(product.id);
 
-  const handleAdd = () => {
-    dispatch(addToCart(product));
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
+  const handleQuoteClick = () => {
+    window.dispatchEvent(
+      new CustomEvent("prefillTradeEnquiry", {
+        detail: {
+          category: product.category,
+          subject: `Trade Quote Request: ${product.name} (${product.packing})`,
+          enquiryType: "Import",
+        },
+      })
+    );
+
+    if (location.pathname === "/" && scrollToSection("contact")) {
+      return;
+    }
+
+    navigate(`/buyer-enquiry?product=${encodeURIComponent(product.name)}`);
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
-        <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-          <ShieldCheck size={14} className="text-amber-400" aria-hidden="true" />
-          Verified
-        </span>
-        <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-slate-800 shadow-sm">
-          HS {product.hsCode}
-        </span>
+    <article className="card-sheen group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D6A84F]/70 hover:shadow-xl hover:shadow-[#101C35]/10">
+      <div className="relative shrink-0 overflow-hidden rounded-xl bg-stone-100">
+        <Link to={`/products/${product.id}`} className="block">
+          {product.image ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              className="h-72 w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-72 w-full flex-col items-center justify-center bg-stone-100 p-4 text-center text-gray-500">
+              <Package size={36} className="text-amber-500" aria-hidden="true" />
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-gray-700">
+                Photo Pending
+              </p>
+            </div>
+          )}
+        </Link>
+
+        <button
+          type="button"
+          aria-label={
+            wishlisted
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          onClick={() => toggleWishlist(product)}
+          className="absolute right-4 top-4 cursor-pointer rounded-full bg-white p-3 shadow-sm transition hover:text-red-500"
+        >
+          <Heart
+            size={18}
+            className={wishlisted ? "fill-red-500 text-red-500" : "text-gray-700"}
+            aria-hidden="true"
+          />
+        </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-semibold text-blue-600">{product.category}</span>
-          <span className="inline-flex items-center gap-1 font-semibold text-gray-800">
-            <Star size={14} className="fill-amber-400 text-amber-400" aria-hidden="true" />
-            {product.rating}
-          </span>
-        </div>
-
-        <h3 className="mt-2 line-clamp-2 text-lg font-bold text-gray-900">
-          <Link to={`/products/${product.id}`} className="hover:text-blue-600">
-            {product.name}
-          </Link>
-        </h3>
-
-        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-500">
-          <MapPin size={14} className="shrink-0 text-gray-400" aria-hidden="true" />
-          <span>
-            {product.supplier} · {product.origin}
-          </span>
-        </p>
-
-        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-gray-50 p-3 text-xs">
-          <div>
-            <span className="block text-gray-500">FOB Price</span>
-            <span className="text-sm font-bold text-gray-900">
-              ₹{product.price.toLocaleString("en-IN")}
+      <div className="flex flex-1 flex-col justify-between px-2 pb-3 pt-4">
+        <div>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="min-h-[3rem] line-clamp-2 font-semibold text-gray-900">
+              <Link to={`/products/${product.id}`} className="transition hover:text-blue-700">
+                {product.name}
+              </Link>
+            </h3>
+            <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-gray-800">
+              <Star size={14} className="fill-amber-500 text-amber-500" aria-hidden="true" />
+              {product.availability || "Export"}
             </span>
           </div>
-          <div>
-            <span className="block text-gray-500">Min. Order</span>
-            <span className="font-semibold text-gray-900">{product.moq}</span>
-          </div>
+
+          <p className="mt-1.5 text-xs font-medium text-blue-700">
+            {product.category}
+          </p>
         </div>
 
-        <div className="mt-auto flex items-center gap-2.5 pt-5">
+        <div className="mt-4 border-t border-gray-100 pt-3">
+          <div className="flex items-center justify-between gap-2 text-sm">
+            <span className="shrink-0 font-semibold text-gray-900">
+              {product.packing}
+            </span>
+            <span className="truncate text-xs text-gray-500">
+              Origin: {product.origin || "On Request"}
+            </span>
+          </div>
+
           <button
             type="button"
-            onClick={handleAdd}
-            className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
-              added
-                ? "bg-emerald-600 text-white"
-                : "bg-slate-900 text-white hover:bg-blue-600"
-            }`}
+            onClick={handleQuoteClick}
+            className="mt-4 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-blue-600"
           >
-            {added ? (
-              <>
-                <Check size={15} aria-hidden="true" />
-                Added
-              </>
-            ) : (
-              <>
-                <ShoppingCart size={15} aria-hidden="true" />
-                Add to Cart
-              </>
-            )}
+            <span>Request Trade Quote</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </button>
-
-          <Link
-            to={`/products/${product.id}`}
-            className="rounded-xl border border-gray-300 px-3.5 py-2.5 text-xs font-semibold text-gray-800 transition hover:border-slate-900 hover:bg-gray-50"
-          >
-            Details
-          </Link>
         </div>
       </div>
     </article>

@@ -1,235 +1,344 @@
-import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useId, useState } from "react";
+import { useParams } from "react-router-dom";
 import {
-  Check,
+  AlertTriangle,
   CheckCircle2,
-  Globe,
+  Heart,
   MapPin,
-  ShieldCheck,
-  Ship,
-  ShoppingBag,
-  ShoppingCart,
-  Star,
+  Package,
+  Send,
 } from "lucide-react";
 import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
-import { addToCart } from "../../Redux/Slice/cartSlice";
-import { PRODUCTS_DATA } from "./productsData";
+import MagneticButton from "../../components/common/MagneticButton";
+import { useTradeStore } from "../../hooks/useTradeStore";
 
 function ProductDetails() {
   const { id } = useParams();
-  const dispatch = useDispatch();
-  const [added, setAdded] = useState(false);
+  const idPrefix = useId();
+  const { products, isWishlisted, toggleWishlist, submitBuyerEnquiry } =
+    useTradeStore();
 
   const product =
-    PRODUCTS_DATA.find((item) => String(item.id) === String(id)) ||
-    PRODUCTS_DATA[0];
+    products.find((item) => String(item.id) === String(id)) || products[0];
 
-  const cartItems = useSelector((state) => state.cart.items);
-  const cartCount = cartItems.reduce(
-    (total, item) => total + (item.quantity || 1),
-    0
-  );
+  const [formMode, setFormMode] = useState("quotation");
+  const [enquiry, setEnquiry] = useState({
+    buyerName: "",
+    company: "",
+    email: "",
+    country: "",
+    quantity: "",
+    notes: "",
+  });
+  const [status, setStatus] = useState("");
 
-  const handleAddToCart = () => {
-    dispatch(addToCart(product));
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
+  if (!product) return null;
+
+  const wishlisted = isWishlisted(product.id);
+
+  const handleEnquirySubmit = (e) => {
+    e.preventDefault();
+    if (!enquiry.buyerName.trim() || !enquiry.email.trim()) return;
+
+    submitBuyerEnquiry({
+      ...enquiry,
+      productName: product.name,
+      packingPreference: product.packing,
+      source:
+        formMode === "quotation"
+          ? "Product Details — Request Quotation"
+          : "Product Details — Buyer Enquiry",
+    });
+    setStatus(
+      `${formMode === "quotation" ? "Quotation request" : "Buyer enquiry"} for "${product.name}" saved locally in browser localStorage.`
+    );
+    setEnquiry({
+      buyerName: "",
+      company: "",
+      email: "",
+      country: "",
+      quantity: "",
+      notes: "",
+    });
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
+    <div className="min-h-screen bg-[#F5EFE6] text-[#172033]">
       <Navbar />
 
-      <main className="mx-auto max-w-7xl px-6 py-12">
+      <main id="main-content" className="mx-auto max-w-7xl px-6 pb-20 pt-28">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <BackButton to="/products" label="Back to Products" variant="light" />
-          <Link
-            to="/cart"
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600"
-          >
-            <ShoppingBag size={17} aria-hidden="true" />
-            View Cart ({cartCount})
-          </Link>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Left Image & Specs */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="h-80 w-full object-cover sm:h-[420px]"
-              />
+          {/* Left Product Photo + Specifications */}
+          <div className="space-y-6 lg:col-span-6">
+            <div className="overflow-hidden rounded-3xl border border-[#E7DCCB] bg-white shadow-md">
+              {product.image ? (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-80 w-full object-cover sm:h-[440px]"
+                />
+              ) : (
+                <div className="flex h-80 flex-col items-center justify-center bg-[#F5EFE6] p-8 text-center sm:h-[440px]">
+                  <Package size={48} className="text-[#D6A84F]" aria-hidden="true" />
+                  <p className="mt-3 text-sm font-bold text-[#101C35]">
+                    Verified Product Photo Pending
+                  </p>
+                  <p className="mt-1 max-w-xs text-xs text-slate-600">
+                    Verified supplier photograph pending upload.
+                  </p>
+                </div>
+              )}
             </div>
 
-            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-gray-900">
-                Product Overview
-              </h2>
-              <p className="mt-2.5 text-sm leading-7 text-gray-600">
-                {product.description}
-              </p>
-
-              <h3 className="mt-6 text-xs font-bold uppercase tracking-wider text-gray-500">
-                Technical Specifications
-              </h3>
-              <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-                {product.specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="rounded-xl border border-gray-200 bg-gray-50 p-3.5"
-                  >
-                    <dt className="text-xs font-medium text-gray-500">
-                      {spec.label}
-                    </dt>
-                    <dd className="mt-1 text-sm font-bold text-gray-900">
-                      {spec.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </div>
-
-          {/* Right Summary Card */}
-          <aside className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold uppercase tracking-wider text-blue-600">
+            <section className="rounded-2xl border border-[#E7DCCB] bg-white p-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#244B80]">
                   {product.category}
                 </span>
-                <span className="rounded-full bg-gray-100 px-2.5 py-1 font-semibold text-gray-700">
-                  HS {product.hsCode}
+                <span className="rounded-full bg-[#FBF4E4] px-3 py-1 text-xs font-bold text-[#B98B32]">
+                  Packing: {product.packing}
                 </span>
               </div>
 
-              <h1 className="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl">
+              <h1 className="font-editorial mt-3 text-3xl font-bold text-[#101C35] sm:text-4xl">
                 {product.name}
               </h1>
 
-              <div className="mt-3 flex items-center gap-4 text-sm text-gray-600">
-                <span className="inline-flex items-center gap-1 font-semibold text-gray-900">
-                  <Star
-                    size={16}
-                    className="fill-amber-400 text-amber-400"
-                    aria-hidden="true"
-                  />
-                  {product.rating}
-                </span>
-                <span>({product.reviews} verified reviews)</span>
-              </div>
+              {product.spellingNote && (
+                <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#D6A84F]/40 bg-[#FBF4E4] p-3 text-xs text-[#172033]">
+                  <AlertTriangle size={15} className="mt-0.5 shrink-0 text-[#B98B32]" aria-hidden="true" />
+                  <span>{product.spellingNote}</span>
+                </div>
+              )}
 
-              <div className="mt-5 flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold text-gray-900">
-                  ₹{product.price.toLocaleString("en-IN")}
-                </span>
-                <span className="text-sm text-gray-500">/ {product.unit}</span>
-              </div>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                {product.description}
+              </p>
 
-              <div className="mt-5 space-y-3 border-y border-gray-200 py-4 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">SKU Reference</span>
-                  <span className="font-semibold text-gray-900">
-                    {product.sku}
-                  </span>
+              {/* Admin-Configurable Trade Specs */}
+              <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                <div className="rounded-xl bg-[#F5EFE6]/70 p-3.5">
+                  <dt className="text-[11px] font-semibold uppercase text-slate-500">
+                    Packing Specification
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-[#101C35]">
+                    {product.packing}
+                  </dd>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Minimum Order (MOQ)</span>
-                  <span className="font-semibold text-gray-900">
-                    {product.moq}
-                  </span>
+                <div className="rounded-xl bg-[#F5EFE6]/70 p-3.5">
+                  <dt className="text-[11px] font-semibold uppercase text-slate-500">
+                    Available Quantities
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-[#101C35]">
+                    {product.availableQuantity || "Configurable by Admin"}
+                  </dd>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Estimated Lead Time</span>
-                  <span className="font-semibold text-gray-900">
-                    {product.leadTime}
-                  </span>
+                <div className="rounded-xl bg-[#F5EFE6]/70 p-3.5">
+                  <dt className="text-[11px] font-semibold uppercase text-slate-500">
+                    Minimum Order Quantity
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-[#101C35]">
+                    {product.moq || "Configurable by Admin"}
+                  </dd>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Supported Incoterms</span>
-                  <span className="font-semibold text-gray-900">
-                    {product.incoterms.join(", ")}
-                  </span>
+                <div className="rounded-xl bg-[#F5EFE6]/70 p-3.5">
+                  <dt className="flex items-center gap-1 text-[11px] font-semibold uppercase text-slate-500">
+                    <MapPin size={12} className="text-[#B98B32]" aria-hidden="true" />
+                    Country of Origin
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-[#101C35]">
+                    {product.origin || "Configurable by Admin"}
+                  </dd>
                 </div>
-              </div>
+                <div className="rounded-xl bg-[#F5EFE6]/70 p-3.5 sm:col-span-2">
+                  <dt className="text-[11px] font-semibold uppercase text-slate-500">
+                    Export Packaging Information
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-[#101C35]">
+                    {product.exportPackaging || `${product.packing} standard export-grade packaging`}
+                  </dd>
+                </div>
+              </dl>
 
-              <div className="mt-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                  Certifications
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {product.certifications.map((cert) => (
-                    <span
-                      key={cert}
-                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700"
-                    >
-                      <CheckCircle2 size={13} aria-hidden="true" />
-                      {cert}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#product-enquiry-panel"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#101C35] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#D6A84F] transition hover:bg-[#244B80]"
+                >
+                  <Send size={15} aria-hidden="true" />
+                  <span>Request Bulk Quotation</span>
+                </a>
 
-              <div className="mt-6 flex flex-col gap-3">
                 <button
                   type="button"
-                  onClick={handleAddToCart}
-                  className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition ${
-                    added
-                      ? "bg-emerald-600"
-                      : "bg-blue-600 hover:bg-blue-700"
+                  onClick={() => toggleWishlist(product)}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#E7DCCB] bg-white px-5 py-3 text-xs font-bold text-[#101C35] transition hover:border-[#D6A84F]"
+                >
+                  <Heart
+                    size={16}
+                    className={wishlisted ? "fill-red-500 text-red-500" : "text-[#101C35]"}
+                    aria-hidden="true"
+                  />
+                  <span>{wishlisted ? "Saved" : "Wishlist"}</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          {/* Right Quotation & Buyer Enquiry Tabs */}
+          <aside id="product-enquiry-panel" className="scroll-mt-24 lg:col-span-6">
+            <div className="rounded-3xl border border-[#E7DCCB] bg-white p-6 shadow-lg sm:p-8">
+              <div className="flex gap-2 rounded-xl bg-[#F5EFE6] p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFormMode("quotation");
+                    setStatus("");
+                  }}
+                  className={`flex-1 cursor-pointer rounded-lg py-2.5 text-xs font-bold transition ${
+                    formMode === "quotation"
+                      ? "bg-[#101C35] text-[#D6A84F] shadow-sm"
+                      : "text-[#172033]"
                   }`}
                 >
-                  {added ? (
-                    <>
-                      <Check size={18} aria-hidden="true" />
-                      Added to Cart
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingCart size={18} aria-hidden="true" />
-                      Add to Cart
-                    </>
-                  )}
+                  Request a Quotation
                 </button>
-
-                <Link
-                  to="/contact"
-                  className="flex w-full items-center justify-center rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-900 transition hover:bg-gray-50"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFormMode("enquiry");
+                    setStatus("");
+                  }}
+                  className={`flex-1 cursor-pointer rounded-lg py-2.5 text-xs font-bold transition ${
+                    formMode === "enquiry"
+                      ? "bg-[#101C35] text-[#D6A84F] shadow-sm"
+                      : "text-[#172033]"
+                  }`}
                 >
-                  Request Bulk Trade Quotation
-                </Link>
+                  Buyer Enquiry Form
+                </button>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
-                <ShieldCheck
-                  size={18}
-                  className="text-blue-600"
-                  aria-hidden="true"
-                />
-                Verified Supplier Details
-              </div>
-              <p className="mt-2 font-bold text-gray-900">{product.supplier}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-600">
-                <MapPin size={14} className="text-gray-400" aria-hidden="true" />
-                Export Origin: {product.origin}
+              <h2 className="font-editorial mt-5 text-2xl font-bold text-[#101C35]">
+                {formMode === "quotation"
+                  ? `Request Quotation for ${product.name}`
+                  : `Direct Buyer Enquiry — ${product.name}`}
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Packing: {product.packing} · Saved locally in browser{" "}
+                <code>localStorage</code>.
               </p>
-              <div className="mt-4 flex flex-wrap gap-4 text-xs text-gray-600">
-                <span className="inline-flex items-center gap-1">
-                  <Globe size={14} className="text-blue-600" aria-hidden="true" />
-                  Global Export Ready
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Ship size={14} className="text-gray-700" aria-hidden="true" />
-                  FCL / Air Freight
-                </span>
-              </div>
+
+              {status && (
+                <div
+                  role="status"
+                  className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800"
+                >
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>{status}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleEnquirySubmit} className="mt-5 space-y-3.5">
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor={`${idPrefix}-bname`} className="mb-1 block text-xs font-semibold">
+                      Full Name *
+                    </label>
+                    <input
+                      id={`${idPrefix}-bname`}
+                      required
+                      type="text"
+                      value={enquiry.buyerName}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, buyerName: e.target.value }))}
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor={`${idPrefix}-bcomp`} className="mb-1 block text-xs font-semibold">
+                      Company Name
+                    </label>
+                    <input
+                      id={`${idPrefix}-bcomp`}
+                      type="text"
+                      value={enquiry.company}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, company: e.target.value }))}
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor={`${idPrefix}-bemail`} className="mb-1 block text-xs font-semibold">
+                      Email Address *
+                    </label>
+                    <input
+                      id={`${idPrefix}-bemail`}
+                      required
+                      type="email"
+                      value={enquiry.email}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, email: e.target.value }))}
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor={`${idPrefix}-bcountry`} className="mb-1 block text-xs font-semibold">
+                      Destination Country
+                    </label>
+                    <input
+                      id={`${idPrefix}-bcountry`}
+                      type="text"
+                      value={enquiry.country}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, country: e.target.value }))}
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor={`${idPrefix}-bqty`} className="mb-1 block text-xs font-semibold">
+                    Required Quantity ({product.packing})
+                  </label>
+                  <input
+                    id={`${idPrefix}-bqty`}
+                    type="text"
+                    value={enquiry.quantity}
+                    onChange={(e) => setEnquiry((p) => ({ ...p, quantity: e.target.value }))}
+                    placeholder="e.g. 50 Bags / 100 Boxes / 1×20ft Container"
+                    className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor={`${idPrefix}-bnotes`} className="mb-1 block text-xs font-semibold">
+                    Shipping Port / Specification Notes
+                  </label>
+                  <textarea
+                    id={`${idPrefix}-bnotes`}
+                    rows={3}
+                    value={enquiry.notes}
+                    onChange={(e) => setEnquiry((p) => ({ ...p, notes: e.target.value }))}
+                    placeholder="Target Incoterm (FOB/CIF), port of discharge, or custom labeling..."
+                    className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-sm"
+                  />
+                </div>
+
+                <MagneticButton type="submit" variant="gold" className="w-full">
+                  <span className="inline-flex items-center gap-2">
+                    <Send size={15} aria-hidden="true" />
+                    <span>
+                      {formMode === "quotation" ? "Submit Quotation Request" : "Send Buyer Enquiry"}
+                    </span>
+                  </span>
+                </MagneticButton>
+              </form>
             </div>
           </aside>
         </div>

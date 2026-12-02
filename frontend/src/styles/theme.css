@@ -1,0 +1,18 @@
+:root {
+  --gt-navy: #101C35;
+  --gt-navy-deep: #091122;
+  --gt-royal: #244B80;
+  --gt-gold: #D6A84F;
+  --gt-gold-soft: #FBF4E4;
+  --gt-beige: #F5EFE6;
+  --gt-surface: #F7F8FA;
+  --gt-ink: #172033;
+}
+
+.bg-beige-soft {
+  background-color: #F5EFE6;
+}
+
+.border-beige {
+  border-color: #E7DCCB;
+}

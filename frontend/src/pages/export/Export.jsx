@@ -1,706 +1,409 @@
-
 import { useState } from "react";
-
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  Globe,
-  Ship,
-  Package,
-  Search,
+  CheckCircle2,
   ClipboardCheck,
-  Truck,
   FileText,
-  ArrowRight,
-  CheckCircle,
-  Upload,
-  Send,
-  Headphones,
-  ShieldCheck,
-  Boxes,
+  Globe,
+  Handshake,
+  MapPin,
+  Package,
   Plane,
+  Send,
+  Ship,
+  Truck,
 } from "lucide-react";
-
 import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
+import MagneticButton from "../../components/common/MagneticButton";
+import {
+  AnimatedHeading,
+  FloatingMotes,
+  GlowingRouteLines,
+  ParallaxMedia,
+  RevealBlock,
+  TiltCard3D,
+} from "../../components/common/MotionPrimitives";
+import { useTradeStore } from "../../hooks/useTradeStore";
+
+const EXPORT_CAPABILITIES = [
+  "Export sourcing",
+  "International buyers",
+  "Product documentation",
+  "Packaging and labelling",
+  "Freight forwarding",
+  "Customs clearance",
+  "International distribution",
+];
+
+const EXPORT_WORKFLOW = [
+  {
+    step: "01",
+    icon: Send,
+    title: "Submit export enquiry",
+    detail: "Provide catalogue items, monthly capacity, and target export markets.",
+  },
+  {
+    step: "02",
+    icon: Package,
+    title: "Share product details",
+    detail: "Prepare HS classification, MSDS/compliance certificates, and export packaging specs.",
+  },
+  {
+    step: "03",
+    icon: Globe,
+    title: "Connect with international buyers",
+    detail: "Match output with vetted importers, wholesale groups, and regional distributors.",
+  },
+  {
+    step: "04",
+    icon: Handshake,
+    title: "Negotiate commercial terms",
+    detail: "Lock MOQs, Incoterms (FOB/CIF/DDP), and verified LC/escrow payment structures.",
+  },
+  {
+    step: "05",
+    icon: FileText,
+    title: "Prepare export documents",
+    detail: "Compile Commercial Invoice, Packing List, Certificate of Origin, and Phytosanitary/COA.",
+  },
+  {
+    step: "06",
+    icon: Ship,
+    title: "Ship products internationally",
+    detail: "Load sealed containers or priority air pallets with real-time carrier tracking.",
+  },
+  {
+    step: "07",
+    icon: Truck,
+    title: "Complete delivery",
+    detail: "Coordinate destination customs clearance and buyer handover confirmation.",
+  },
+];
+
+const DESTINATIONS = [
+  { name: "Rotterdam, NL", x: "48%", y: "26%" },
+  { name: "Dubai, UAE", x: "59%", y: "44%" },
+  { name: "Singapore", x: "77%", y: "58%" },
+  { name: "Savannah, US", x: "24%", y: "36%" },
+];
 
 function Export({ embedded = false }) {
-  const [formData, setFormData] = useState({
+  const prefersReducedMotion = useReducedMotion();
+  const { submitSupplierEnquiry } = useTradeStore();
+  const [selectedDest, setSelectedDest] = useState(DESTINATIONS[0]);
+  const [enquiry, setEnquiry] = useState({
     name: "",
-    company: "",
     email: "",
-    phone: "",
     product: "",
-    category: "",
-    quantity: "",
     destination: "",
-    targetPrice: "",
-    message: "",
-    document: null,
+    notes: "",
   });
-
   const [status, setStatus] = useState("");
 
-  // Handle form inputs
-  const handleChange = (e) => {
-    const { name, value, files } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: files ? files[0] : value,
-    }));
-  };
-
-  // Submit export enquiry
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus("");
-
-    try {
-      // Backend API will be connected here.
-      // Example: POST /api/enquiries/export
-
-      console.log("Export enquiry:", formData);
-
-      setStatus(
-        "Your export enquiry has been prepared. Backend integration is required to submit it."
-      );
-    } catch (error) {
-      setStatus("Unable to submit your enquiry. Please try again.");
+    if (!enquiry.name.trim() || !enquiry.email.trim() || !enquiry.product.trim()) {
+      setStatus("Please complete your name, email, and export product details.");
+      return;
     }
+    submitSupplierEnquiry({
+      supplierName: enquiry.name.trim(),
+      email: enquiry.email.trim(),
+      productOffered: enquiry.product.trim(),
+      originCountry: enquiry.destination.trim() || "Export Market",
+      notes: enquiry.notes.trim(),
+      source: "Export Products Page",
+    });
+    setStatus("Export enquiry saved locally in browser localStorage.");
+    setEnquiry({ name: "", email: "", product: "", destination: "", notes: "" });
   };
-
-  // Export services
-  const services = [
-    {
-      icon: Globe,
-      title: "Global Market Access",
-      description:
-        "Explore international markets and connect with potential buyers worldwide.",
-    },
-    {
-      icon: Search,
-      title: "Buyer Sourcing",
-      description:
-        "Identify potential international buyers for your products.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Quality Inspection",
-      description:
-        "Coordinate quality checks and product specifications before export.",
-    },
-    {
-      icon: FileText,
-      title: "Export Documentation",
-      description:
-        "Coordinate commercial invoices, packing lists and other trade documents.",
-    },
-    {
-      icon: Ship,
-      title: "Freight Forwarding",
-      description:
-        "Coordinate international cargo transportation and shipping.",
-    },
-    {
-      icon: Headphones,
-      title: "Export Assistance",
-      description:
-        "Get assistance throughout the export coordination process.",
-    },
-  ];
-
-  // Export process
-  const steps = [
-    {
-      number: "01",
-      icon: ClipboardCheck,
-      title: "Submit Your Enquiry",
-      description:
-        "Share your product details, quantity and export destination.",
-    },
-    {
-      number: "02",
-      icon: Search,
-      title: "Requirement Review",
-      description:
-        "We review product availability and the buyer's requirements.",
-    },
-    {
-      number: "03",
-      icon: FileText,
-      title: "Quotation Preparation",
-      description:
-        "Receive product pricing and estimated shipping information.",
-    },
-    {
-      number: "04",
-      icon: CheckCircle,
-      title: "Order Confirmation",
-      description:
-        "Confirm the agreed quantity, pricing and commercial terms.",
-    },
-    {
-      number: "05",
-      icon: Ship,
-      title: "Export & Shipping",
-      description:
-        "Coordinate export documentation, customs and cargo shipment.",
-    },
-    {
-      number: "06",
-      icon: Truck,
-      title: "Final Delivery",
-      description:
-        "Monitor shipment progress and coordinate destination delivery.",
-    },
-  ];
 
   const Wrapper = embedded ? "div" : "main";
 
   return (
-    <Wrapper id="export" className={embedded ? "bg-white text-gray-900" : "min-h-screen bg-white text-gray-900"}>
+    <>
       {!embedded && <Navbar />}
-      
-     
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative flex min-h-[600px] items-center overflow-hidden bg-slate-650">
-        <div
-          className="absolute inset-0 h-full w-full object-cover opacity-90"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800')",
-          }}
-        />
-    
-
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent" />
-
-        <div className="relative mx-auto w-full max-w-7xl px-6 py-24">
-          <div className="max-w-3xl">
-            
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/10 px-4 py-2 text-sm font-medium text-orange-300">
-              <Globe size={16} />
-              GLOBAL EXPORT SOLUTIONS
-            </span>
-
-            <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-6xl">
-              Export Beyond
-              <span className="block text-orange-400">
-                Boundaries.
-              </span>
-            </h1>
-
-            <p className="mb-8 max-w-2xl text-lg leading-8 text-gray-300">
-              Expand your business internationally with global buyer
-              connections, export documentation support, quality
-              coordination and international logistics.
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <a
-                href={embedded ? "#contact" : "#export-enquiry"}
-                className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-7 py-4 font-semibold text-white transition hover:bg-orange-600"
-              >
-                Start Export Enquiry
-                <ArrowRight size={18} />
-              </a>
-
-              <a
-                href="#export-services"
-                className="rounded-lg border border-white/40 px-7 py-4 font-semibold text-white transition hover:bg-white hover:text-gray-900"
-              >
-                Explore Services
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= INTRODUCTION ================= */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-2 md:items-center">
-        <div>
-          <span className="font-semibold uppercase tracking-widest text-orange-500">
-            Expand Your Business
-          </span>
-
-          <h2 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">
-            Take Your Products to International Markets
-          </h2>
-
-          <p className="mt-6 leading-8 text-gray-600">
-            GlobalTrade helps businesses explore export opportunities
-            and coordinate international trade activities. We help
-            connect product suppliers with potential buyers and
-            coordinate the export journey.
-          </p>
-
-          <div className="mt-8 space-y-4">
-            {[
-              "International buyer connections",
-              "Product and order coordination",
-              "Export documentation assistance",
-              "International shipping coordination",
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <CheckCircle
-                  className="shrink-0 text-orange-500"
-                  size={20}
-                />
-                <span className="text-gray-700">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="overflow-hidden rounded-2xl shadow-xl">
-          <img
-            src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1000"
-            alt="International export cargo containers"
-            className="h-[420px] w-full object-cover"
-          />
-        </div>
-      </section>
-
-      {/* ================= EXPORT SERVICES ================= */}
-      <section
-        id="export-services"
-        className="bg-gray-50 px-6 py-24"
+      <Wrapper
+        id={!embedded ? "main-content" : undefined}
+        className={
+          embedded
+            ? "bg-white text-[#172033]"
+            : "min-h-screen bg-white pt-20 text-[#172033]"
+        }
       >
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <span className="font-semibold uppercase tracking-widest text-orange-500">
-              Our Expertise
-            </span>
-
-            <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-              Our Export Services
-            </h2>
-
-            <p className="mt-4 text-gray-600">
-              Business support and logistics coordination for
-              international export operations.
-            </p>
-          </div>
-
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => {
-              const Icon = service.icon;
-
-              return (
-                <div
-                  key={service.title}
-                  className="group rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-orange-400 hover:shadow-xl"
-                >
-                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-orange-50 text-orange-500 transition group-hover:bg-orange-500 group-hover:text-white">
-                    <Icon size={28} />
-                  </div>
-
-                  <h3 className="mb-3 text-xl font-bold">
-                    {service.title}
-                  </h3>
-
-                  <p className="leading-7 text-gray-600">
-                    {service.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= EXPORT PRODUCTS ================= */}
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="mb-12 text-center">
-          <span className="font-semibold uppercase tracking-widest text-orange-500">
-            Product Categories
-          </span>
-
-          <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-            Products for Global Markets
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-gray-600">
-            Explore product categories that can serve international
-            market requirements. Actual availability depends on
-            supplier confirmation.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "Agricultural Products",
-              image:
-                "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=700",
-              icon: Package,
-            },
-            {
-              title: "Food Products",
-              image:
-                "https://images.unsplash.com/photo-1542838132-92c53300491e?w=700",
-              icon: Boxes,
-            },
-            {
-              title: "Textiles",
-              image:
-                "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700",
-              icon: Package,
-            },
-            {
-              title: "Industrial Products",
-              image:
-                "https://images.unsplash.com/photo-1567789884554-0b844b597180?w=700",
-              icon: Ship,
-            },
-          ].map((item) => (
+        {!embedded && (
+          <section className="relative flex min-h-[430px] items-center overflow-hidden bg-[#101C35] text-white">
+            <img
+              src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800"
+              alt="International export cargo terminal and vessels"
+              className="absolute inset-0 h-full w-full object-cover opacity-40"
+            />
             <div
-              key={item.title}
-              className="group relative h-72 overflow-hidden rounded-2xl"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-              <div className="absolute bottom-0 p-6 text-white">
-                <h3 className="text-xl font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm text-gray-200">
-                  Explore export opportunities
-                </p>
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#091122] via-[#101C35]/85 to-[#244B80]/45"
+            />
+            <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20">
+              <BackButton to="/" label="Back to Home" className="mb-6" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D6A84F]/40 bg-[#D6A84F]/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#E4C076]">
+                <Plane size={15} aria-hidden="true" />
+                Global Export Solutions
+              </span>
+              <h1 className="font-editorial mt-4 text-4xl font-bold leading-tight sm:text-6xl">
+                TAKE YOUR BUSINESS <span className="text-[#D6A84F]">GLOBAL.</span>
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+                Connect your products with qualified international buyers backed
+                by export labeling compliance, air/ocean freight, and customs
+                clearance.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <MagneticButton href="#export-enquiry" variant="gold">
+                  Start Exporting
+                </MagneticButton>
+                <MagneticButton href="#export-workflow" variant="glass">
+                  View Export Process
+                </MagneticButton>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        )}
 
-      {/* ================= EXPORT PROCESS ================= */}
-      <section className="bg-gray-50 px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-16 text-center">
-            <span className="font-semibold uppercase tracking-widest text-orange-500">
-              Simple Process
-            </span>
+        {/* Export Overview + Aircraft / Ship / Interactive Corridor Stage */}
+        <section
+          id={embedded ? "export" : undefined}
+          className="scroll-mt-20 px-6 py-24"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+              {/* Animated Air + Sea Export Stage */}
+              <div className="relative order-2 overflow-hidden rounded-3xl border border-slate-200 bg-[#101C35] p-6 text-white shadow-2xl sm:p-8 lg:order-1 lg:col-span-6">
+                <GlowingRouteLines opacityClass="opacity-20" />
+                <FloatingMotes tone="blue" />
 
-            <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-              How Our Export Process Works
-            </h2>
-          </div>
+                {/* Animated Cargo Aircraft Flight Corridor */}
+                <div className="relative z-10 mb-5 h-24 overflow-hidden rounded-2xl border border-white/15 bg-[#091122] p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#D6A84F]">
+                    Live Priority Air &amp; Sea Export Route
+                  </p>
+                  <motion.div
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : { x: ["-10%", "88%"], y: [4, -12, 4] }
+                    }
+                    transition={{
+                      duration: 7,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#D6A84F]/40 bg-[#244B80] px-3 py-1 text-xs font-semibold text-white shadow-lg"
+                  >
+                    <Plane size={14} className="text-[#D6A84F]" aria-hidden="true" />
+                    <span>Air Freight</span>
+                  </motion.div>
+                </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((step) => {
-              const Icon = step.icon;
+                {/* Interactive Export Destination Map Card */}
+                <div className="relative z-10 overflow-hidden rounded-2xl border border-white/15 bg-[#091122]">
+                  <ParallaxMedia
+                    src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1000"
+                    alt="Export containers loading at deep-water maritime hub"
+                    className="h-60 w-full opacity-55"
+                    range={14}
+                  />
 
-              return (
-                <div
-                  key={step.number}
-                  className="rounded-2xl border border-gray-200 bg-white p-7 transition hover:border-orange-400 hover:shadow-lg"
-                >
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="text-3xl font-bold text-orange-500">
-                      {step.number}
-                    </span>
-
-                    <Icon size={30} className="text-gray-400" />
+                  {/* Route Overlay + Interactive Markers */}
+                  <div className="absolute inset-0">
+                    {DESTINATIONS.map((dest) => {
+                      const active = selectedDest.name === dest.name;
+                      return (
+                        <button
+                          key={dest.name}
+                          type="button"
+                          onClick={() => setSelectedDest(dest)}
+                          style={{ left: dest.x, top: dest.y }}
+                          className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-lg transition ${
+                            active
+                              ? "bg-[#D6A84F] text-[#101C35] scale-110"
+                              : "bg-[#101C35]/90 text-white hover:bg-[#244B80]"
+                          }`}
+                        >
+                          {active && (
+                            <span
+                              aria-hidden="true"
+                              className="animate-beacon absolute inset-0 rounded-full bg-[#D6A84F]/50"
+                            />
+                          )}
+                          <MapPin size={11} className="relative z-10" aria-hidden="true" />
+                          <span className="relative z-10">{dest.name}</span>
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <h3 className="mb-3 text-xl font-bold">
-                    {step.title}
-                  </h3>
-
-                  <p className="leading-7 text-gray-600">
-                    {step.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {!embedded && (
-        <>
-          {/* ================= EXPORT ENQUIRY FORM ================= */}
-          <section
-            id="export-enquiry"
-            className="bg-slate-950 px-6 py-24"
-          >
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
-          <div className="text-white">
-            <span className="font-semibold uppercase tracking-widest text-orange-400">
-              International Business
-            </span>
-
-            <h2 className="mt-5 text-3xl font-bold leading-tight md:text-5xl">
-              Ready to Export?
-              <span className="block text-orange-400">
-                Let's Connect.
-              </span>
-            </h2>
-
-            <p className="mt-6 max-w-lg leading-8 text-gray-300">
-              Tell us about your product and destination market.
-              Our team can review your requirements and coordinate
-              the next steps.
-            </p>
-
-            <div className="mt-10 space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="rounded-lg bg-white/10 p-3 text-orange-400">
-                  <Globe size={24} />
-                </div>
-                <div>
-                  <h3 className="font-semibold">Global Markets</h3>
-                  <p className="text-sm text-gray-400">
-                    Explore international buyer opportunities.
-                  </p>
+                  {/* Animated Ship & Container Loading Strip */}
+                  <div className="relative flex flex-wrap items-center justify-between gap-2 bg-[#091122]/95 px-4 py-3 text-xs">
+                    <motion.span
+                      animate={prefersReducedMotion ? undefined : { x: [0, 14, 0] }}
+                      transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                      className="inline-flex items-center gap-2 font-semibold text-[#E4C076]"
+                    >
+                      <Ship size={15} aria-hidden="true" />
+                      <span>Destination Hub: {selectedDest.name}</span>
+                    </motion.span>
+                    <span className="text-slate-300">ISO Container Sealed</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="rounded-lg bg-white/10 p-3 text-orange-400">
-                  <Plane size={24} />
-                </div>
-                <div>
-                  <h3 className="font-semibold">Export Coordination</h3>
-                  <p className="text-sm text-gray-400">
-                    Coordinate your international shipments.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-2xl bg-white p-6 shadow-2xl md:p-9"
-          >
-            <h3 className="mb-2 text-2xl font-bold">
-              Export Enquiry Form
-            </h3>
-
-            <p className="mb-8 text-sm text-gray-500">
-              Fields marked * are required.
-            </p>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Buyer / Contact Name *
-                </label>
-                <input
-                  required
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your name"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
+              {/* Right Copy */}
+              <div className="order-1 lg:order-2 lg:col-span-6">
+                <AnimatedHeading
+                  eyebrow="Outbound Market Expansion"
+                  title={embedded ? "TAKE YOUR BUSINESS" : "Reach Overseas Distributors"}
+                  accent={embedded ? "GLOBAL." : "Seamlessly"}
+                  subtitle="Scale exports into Europe, North America, the Middle East, and Asia-Pacific with structured buyer introductions, regulatory documentation, and door-to-port forwarding."
                 />
-              </div>
 
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Company Name
-                </label>
-                <input
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  placeholder="Company name"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
+                <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {EXPORT_CAPABILITIES.map((item, idx) => (
+                    <motion.li
+                      key={item}
+                      initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.4, delay: idx * 0.05 }}
+                      whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.01 }}
+                      className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-3 text-sm font-semibold text-[#101C35] transition hover:border-[#D6A84F] hover:bg-white hover:shadow-md"
+                    >
+                      <CheckCircle2
+                        size={17}
+                        className="shrink-0 text-[#D6A84F]"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </motion.li>
+                  ))}
+                </ul>
 
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Email Address *
-                </label>
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="example@email.com"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Phone Number *
-                </label>
-                <input
-                  required
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Enter phone number"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Product Name *
-                </label>
-                <input
-                  required
-                  name="product"
-                  value={formData.product}
-                  onChange={handleChange}
-                  placeholder="Product you want to export"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Product Category *
-                </label>
-                <select
-                  required
-                  name="category"
-                  value={formData.category}
-                  onChange={handleChange}
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                >
-                  <option value="">Select category</option>
-                  <option value="Agriculture">Agriculture</option>
-                  <option value="Food Products">Food Products</option>
-                  <option value="Textiles">Textiles</option>
-                  <option value="Electronics">Electronics</option>
-                  <option value="Machinery">Machinery</option>
-                  <option value="Raw Materials">Raw Materials</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Export Quantity *
-                </label>
-                <input
-                  required
-                  name="quantity"
-                  value={formData.quantity}
-                  onChange={handleChange}
-                  placeholder="e.g. 1000 units"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold">
-                  Target Price (Optional)
-                </label>
-                <input
-                  name="targetPrice"
-                  value={formData.targetPrice}
-                  onChange={handleChange}
-                  placeholder="Enter target price and currency"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-semibold">
-                  Destination Country *
-                </label>
-                <input
-                  required
-                  name="destination"
-                  value={formData.destination}
-                  onChange={handleChange}
-                  placeholder="Which country is the destination?"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-semibold">
-                  Additional Requirements
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="4"
-                  placeholder="Describe your product, specifications or export requirements..."
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-semibold">
-                  Upload Requirement Document (Optional)
-                </label>
-
-                <label className="flex cursor-pointer items-center gap-3 rounded-lg border-2 border-dashed border-gray-300 p-5 transition hover:border-orange-500">
-                  <Upload className="text-orange-500" />
-                  <span className="text-sm text-gray-600">
-                    {formData.document
-                      ? formData.document.name
-                      : "Choose a document (PDF, JPG, PNG)"}
-                  </span>
-
-                  <input
-                    type="file"
-                    name="document"
-                    accept=".pdf,.jpg,.jpeg,.png"
-                    onChange={handleChange}
-                    className="hidden"
-                  />
-                </label>
+                <RevealBlock delay={0.18} className="mt-8 flex flex-wrap gap-4">
+                  <MagneticButton
+                    href={embedded ? "#contact" : "#export-enquiry"}
+                    variant="gold"
+                  >
+                    Start Exporting
+                  </MagneticButton>
+                  {embedded && (
+                    <MagneticButton href="#products" variant="outlineDark">
+                      Browse Export Catalogue
+                    </MagneticButton>
+                  )}
+                </RevealBlock>
               </div>
             </div>
 
-            {status && (
-              <p className="mt-5 rounded-lg bg-blue-50 p-3 text-sm text-blue-700">
-                {status}
+           
+          </div>
+        </section>
+
+        {/* Standalone Export Enquiry Form */}
+        {!embedded && (
+          <section id="export-enquiry" className="bg-[#F7F8FA] px-6 py-20">
+            <div className="mx-auto max-w-3xl rounded-3xl border border-slate-200 bg-white p-6 shadow-md sm:p-10">
+              <h2 className="font-editorial text-3xl font-bold text-[#101C35]">
+                Start Your Export Enquiry
+              </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Tell us what you manufacture or supply and your target markets.
               </p>
-            )}
 
-            <button
-              type="submit"
-              className="mt-7 flex w-full items-center justify-center gap-2 rounded-lg bg-orange-500 px-6 py-4 font-semibold text-white transition hover:bg-orange-600"
-            >
-              Submit Export Enquiry
-              <Send size={18} />
-            </button>
-          </form>
-        </div>
-      </section>
-
-      {/* ================= CTA ================= */}
-      <section className="bg-orange-500 px-6 py-16 text-center text-white">
-        <h2 className="text-3xl font-bold">
-          Take Your Business Beyond Borders
-        </h2>
-
-        <p className="mx-auto mt-4 max-w-2xl text-orange-50">
-          Connect with international markets and explore new
-          export opportunities with GlobalTrade.
-        </p>
-
-        <a
-          href="#export-enquiry"
-          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-4 font-semibold text-orange-600 transition hover:bg-gray-100"
-        >
-          Start Exporting
-          <ArrowRight size={18} />
-        </a>
-      </section>
-        </>
-      )}
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="exp-name" className="mb-1 block text-xs font-semibold text-[#172033]">
+                      Full Name *
+                    </label>
+                    <input
+                      id="exp-name"
+                      type="text"
+                      value={enquiry.name}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, name: e.target.value }))}
+                      required
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-4 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="exp-email" className="mb-1 block text-xs font-semibold text-[#172033]">
+                      Email Address *
+                    </label>
+                    <input
+                      id="exp-email"
+                      type="email"
+                      value={enquiry.email}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, email: e.target.value }))}
+                      required
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-4 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="exp-prod" className="mb-1 block text-xs font-semibold text-[#172033]">
+                      Export Product Name *
+                    </label>
+                    <input
+                      id="exp-prod"
+                      type="text"
+                      value={enquiry.product}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, product: e.target.value }))}
+                      required
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-4 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="exp-dest" className="mb-1 block text-xs font-semibold text-[#172033]">
+                      Target Destination Countries
+                    </label>
+                    <input
+                      id="exp-dest"
+                      type="text"
+                      value={enquiry.destination}
+                      onChange={(e) => setEnquiry((p) => ({ ...p, destination: e.target.value }))}
+                      className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-4 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="exp-notes" className="mb-1 block text-xs font-semibold text-[#172033]">
+                    Volume Capacity &amp; Certifications
+                  </label>
+                  <textarea
+                    id="exp-notes"
+                    rows={3}
+                    value={enquiry.notes}
+                    onChange={(e) => setEnquiry((p) => ({ ...p, notes: e.target.value }))}
+                    className="w-full rounded-xl border border-slate-300 bg-[#F7F8FA] px-4 py-2.5 text-sm"
+                  />
+                </div>
+                {status && (
+                  <p role="status" className="rounded-xl bg-[#101C35] px-4 py-3 text-xs font-medium text-[#E4C076]">
+                    {status}
+                  </p>
+                )}
+                <MagneticButton type="submit" variant="gold">
+                  Submit Export Enquiry
+                </MagneticButton>
+              </form>
+            </div>
+          </section>
+        )}
+      </Wrapper>
 
       {!embedded && <Footer />}
-    </Wrapper>
+    </>
   );
 }
 

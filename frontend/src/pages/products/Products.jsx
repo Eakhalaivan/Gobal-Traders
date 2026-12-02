@@ -1,136 +1,175 @@
-/**import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { Globe, ShoppingBag } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { ArrowUpDown, Globe } from "lucide-react";
 import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
 import ProductSearch from "../../components/products/ProductSearch";
-import ProductFilter from "../../components/products/ProductFilter";
 import ProductGrid from "../../components/products/ProductGrid";
-import {
-  PRODUCTS_DATA,
-  PRODUCT_CATEGORIES,
-  PRODUCT_ORIGINS,
-} from "./productsData";
+import Pagination from "../../components/common/Pagination";
+import { useTradeStore } from "../../hooks/useTradeStore";
+
+const ITEMS_PER_PAGE = 8;
 
 function Products() {
+  const [searchParams] = useSearchParams();
+  const initialCat = searchParams.get("category") || "All";
+
+  const { products, categories } = useTradeStore();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedOrigin, setSelectedOrigin] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState(initialCat);
+  const [sortBy, setSortBy] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const cartItems = useSelector((state) => state.cart.items);
-  const cartCount = cartItems.reduce(
-    (total, item) => total + (item.quantity || 1),
-    0
-  );
+  const categoryTabs = useMemo(() => ["All", ...categories], [categories]);
 
-  const filteredProducts = useMemo(() => {
+  const filteredAndSorted = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PRODUCTS_DATA.filter((item) => {
+    const list = products.filter((item) => {
       const matchesSearch =
         !q ||
         item.name.toLowerCase().includes(q) ||
-        item.hsCode.toLowerCase().includes(q) ||
-        item.supplier.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.origin.toLowerCase().includes(q);
+        (item.packing || "").toLowerCase().includes(q) ||
+        (item.category || "").toLowerCase().includes(q) ||
+        (item.description || "").toLowerCase().includes(q);
       const matchesCategory =
         selectedCategory === "All" || item.category === selectedCategory;
-      const matchesOrigin =
-        selectedOrigin === "All" || item.origin === selectedOrigin;
-      return matchesSearch && matchesCategory && matchesOrigin;
+      return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, selectedCategory, selectedOrigin]);
+
+    if (sortBy === "name-asc") {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (sortBy === "name-desc") {
+      return [...list].sort((a, b) => b.name.localeCompare(a.name));
+    }
+    if (sortBy === "packing") {
+      return [...list].sort((a, b) => (a.packing || "").localeCompare(b.packing || ""));
+    }
+    return list;
+  }, [products, searchQuery, selectedCategory, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredAndSorted.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedProducts = filteredAndSorted.slice(
+    (safePage - 1) * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE
+  );
 
   const handleReset = () => {
     setSearchQuery("");
     setSelectedCategory("All");
-    setSelectedOrigin("All");
+    setSortBy("default");
+    setCurrentPage(1);
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
+    <div className="min-h-screen bg-[#F5EFE6] text-[#172033]">
       <Navbar />
 
-      <main>
-        {/* Hero Header }/*
-        <section className="relative overflow-hidden bg-slate-950 px-6 py-16 text-white">
+      <main id="main-content" className="pt-20">
+        {/* Hero Header */}
+        <section className="relative overflow-hidden bg-[#101C35] px-6 py-16 text-white">
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-25"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800')",
-            }}
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(214,168,79,0.18),transparent_50%)]"
           />
           <div className="relative mx-auto max-w-7xl">
             <BackButton to="/" label="Back to Home" className="mb-6" />
 
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/40 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-blue-300">
-                  <Globe size={15} aria-hidden="true" />
-                  Verified B2B Catalog
-                </span>
-                <h1 className="mt-4 text-3xl font-bold md:text-5xl">
-                  Global Trade Products
-                </h1>
-                <p className="mt-3 max-w-2xl text-gray-300">
-                  Browse export-ready machinery, renewable energy systems, raw
-                  metals, electronics, and commodities with verified HS codes.
-                </p>
-              </div>
-
-              <Link
-                to="/cart"
-                className="inline-flex w-fit items-center gap-2.5 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-              >
-                <ShoppingBag size={18} aria-hidden="true" />
-                <span>View Cart ({cartCount})</span>
-              </Link>
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D6A84F]/40 bg-[#D6A84F]/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#E4C076]">
+                <Globe size={15} aria-hidden="true" />
+                Complete Trade Product Catalogue
+              </span>
+              <h1 className="font-editorial mt-4 text-3xl font-bold sm:text-5xl">
+                Global Trade Products
+              </h1>
+              <p className="mt-3 max-w-2xl text-slate-200">
+                Search, filter by category, sort packing specifications, save to
+                wishlist, or request bulk export quotations.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Catalog Body 
+        {/* Controls + Grid */}
         <section className="mx-auto max-w-7xl px-6 py-12">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="w-full max-w-xl">
               <ProductSearch
                 value={searchQuery}
-                onChange={setSearchQuery}
-                onClear={() => setSearchQuery("")}
-              />
-            </div>
-            <p className="text-sm font-medium text-gray-600">
-              Showing{" "}
-              <span className="font-bold text-gray-900">
-                {filteredProducts.length}
-              </span>{" "}
-              of {PRODUCTS_DATA.length} verified listings
-            </p>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              <ProductFilter
-                categories={PRODUCT_CATEGORIES}
-                origins={PRODUCT_ORIGINS}
-                selectedCategory={selectedCategory}
-                selectedOrigin={selectedOrigin}
-                onCategoryChange={setSelectedCategory}
-                onOriginChange={setSelectedOrigin}
-                onReset={handleReset}
+                onChange={(val) => {
+                  setSearchQuery(val);
+                  setCurrentPage(1);
+                }}
+                onClear={() => {
+                  setSearchQuery("");
+                  setCurrentPage(1);
+                }}
               />
             </div>
 
-            <div className="lg:col-span-9">
-              <ProductGrid
-                products={filteredProducts}
-                onReset={handleReset}
-              />
+            <div className="flex flex-wrap items-center gap-3">
+              <label htmlFor="catalog-sort" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101C35]">
+                <ArrowUpDown size={14} className="text-[#B98B32]" aria-hidden="true" />
+                Sort:
+              </label>
+              <select
+                id="catalog-sort"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="rounded-xl border border-[#E7DCCB] bg-white px-3.5 py-2 text-xs font-semibold text-[#101C35]"
+              >
+                <option value="default">Default Order</option>
+                <option value="name-asc">Product Name (A–Z)</option>
+                <option value="name-desc">Product Name (Z–A)</option>
+                <option value="packing">Packing Format</option>
+              </select>
+
+              <p className="text-xs font-semibold text-slate-600">
+                Showing {paginatedProducts.length} of {filteredAndSorted.length} item(s)
+              </p>
             </div>
           </div>
+
+          {/* Category Filter Chips */}
+          <div className="mb-8 flex flex-wrap gap-2">
+            {categoryTabs.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setCurrentPage(1);
+                  }}
+                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
+                    active
+                      ? "bg-[#101C35] text-[#D6A84F] shadow-sm"
+                      : "border border-[#E7DCCB] bg-white text-[#172033] hover:border-[#D6A84F]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          <ProductGrid products={paginatedProducts} onReset={handleReset} />
+
+          <Pagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({ top: 220, behavior: "smooth" });
+            }}
+          />
         </section>
       </main>
 
@@ -139,4 +178,4 @@ function Products() {
   );
 }
 
-export default Products;*/
+export default Products;

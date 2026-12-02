@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KV Freight Group — Our Services</title>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("./fonts/anton-latin.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("./fonts/archivo-latin.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("./fonts/jetbrains-mono-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --white: #fff;
+      --ink: #111;
+      --cobalt: #2f63ff;
+      --letters: #e9e9e9;
+      --u: min(calc(100vw / 1440), calc(100vh / 960));
+      --edge-px: 50vh;
+      --clip-split-px: 55vh;
+      --ph: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      background: var(--white);
+      color: var(--ink);
+      font-family: "Archivo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .track {
+      position: relative;
+      width: 100%;
+      background: var(--white);
+      min-height: 400vh;
+    }
+
+    /* Absolute top nav inside track so it scrolls away cleanly */
+    .kv-nav {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(22 * var(--u)) calc(26 * var(--u));
+    }
+
+    .kv-logo {
+      font-family: "Archivo", sans-serif;
+      font-weight: 600;
+      font-size: calc(30 * var(--u));
+      letter-spacing: -0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .kv-nav-links {
+      display: flex;
+      align-items: center;
+      gap: calc(28 * var(--u));
+    }
+
+    .kv-nav-link {
+      font-family: "Archivo", sans-serif;
+      font-weight: 500;
+      font-size: calc(10 * var(--u));
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .kv-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(9 * var(--u)) calc(18 * var(--u));
+      border: 1px solid rgba(17, 17, 17, 0.35);
+      border-radius: 999px;
+      font-family: "Archivo", sans-serif;
+      font-weight: 500;
+      font-size: calc(10 * var(--u));
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kv-nav-pill:hover {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    /* Sticky Viewport */
+    .scene {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      overflow: hidden;
+      background: linear-gradient(
+        to bottom,
+        #fff 0,
+        #fff var(--clip-split-px),
+        #111 var(--clip-split-px),
+        #111 100%
+      );
+    }
+
+    /* Layer 1: Video (sized and scrubbed strictly by JS, never transitioned) */
+    .freight-video {
+      position: absolute;
+      z-index: 1;
+      display: block;
+      max-width: none;
+      background: #fff;
+      pointer-events: none;
+    }
+
+    /* Layer 2: Giant "OUR SERVICES" behind truck/container via mix-blend-mode: darken */
+    .giant-letters {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% - var(--edge-px));
+      z-index: 2;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: calc(330 * var(--u));
+      line-height: 0.8;
+      color: var(--letters);
+      white-space: nowrap;
+      mix-blend-mode: darken;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+      transform: translate3d(100vw, 0, 0);
+    }
+
+    /* Layer 3: Speed Readout */
+    .speed-readout {
+      position: absolute;
+      left: calc(26 * var(--u));
+      top: calc(52 * var(--u));
+      z-index: 5;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 400;
+      font-size: calc(10.5 * var(--u));
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      opacity: var(--ph);
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Layer 4: Dark Band from --edge-px to bottom holding strip & centered pill */
+    .band {
+      position: absolute;
+      top: var(--edge-px);
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 4;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .strip {
+      position: relative;
+      top: calc(76 * var(--u));
+      display: flex;
+      align-items: flex-start;
+      gap: calc(120 * var(--u));
+      color: var(--white);
+      width: max-content;
+      will-change: transform;
+      transform: translate3d(100vw, 0, 0);
+      pointer-events: auto;
+    }
+
+    .lead-block {
+      display: flex;
+      align-items: flex-start;
+      gap: calc(64 * var(--u));
+      flex-shrink: 0;
+    }
+
+    .lead-headline {
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      font-size: calc(64 * var(--u));
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .lead-headline .cobalt {
+      display: block;
+      color: var(--cobalt);
+    }
+
+    .lead-paragraphs {
+      width: calc(250 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(16 * var(--u));
+      font-family: "Archivo", sans-serif;
+      font-weight: 400;
+      font-size: calc(12 * var(--u));
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .cards-row {
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    .service-card {
+      width: calc(270 * var(--u));
+      padding-inline: calc(30 * var(--u));
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      --s: -40;
+    }
+
+    .service-card:first-child {
+      border-left: none;
+    }
+
+    .card-icon {
+      width: calc(38 * var(--u));
+      height: calc(38 * var(--u));
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .card-title,
+    .card-body {
+      background-image: linear-gradient(
+        90deg,
+        #fff 0%,
+        #fff calc(var(--s) * 1% - 34%),
+        var(--cobalt) calc(var(--s) * 1% - 6%),
+        transparent calc(var(--s) * 1% + 26%)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-title {
+      margin-top: calc(22 * var(--u));
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      font-size: calc(26 * var(--u));
+      line-height: 1.04;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      margin-top: calc(14 * var(--u));
+      font-family: "Archivo", sans-serif;
+      font-weight: 400;
+      font-size: calc(12.4 * var(--u));
+      line-height: 1.5;
+    }
+
+    .services-pill {
+      position: absolute;
+      left: 50%;
+      bottom: calc(36 * var(--u));
+      transform: translateX(-50%) translateY(calc((1 - var(--ph)) * 24px));
+      opacity: var(--ph);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: calc(9 * var(--u)) calc(20 * var(--u));
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      font-family: "Archivo", sans-serif;
+      font-weight: 500;
+      font-size: calc(10 * var(--u));
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-decoration: none;
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 767px), (orientation: portrait) {
+      :root {
+        --u: min(calc(100vw / 430), 1.4px);
+      }
+
+      .kv-follow {
+        display: none;
+      }
+
+      .giant-letters {
+        font-size: calc(180 * var(--u));
+      }
+
+      .speed-readout {
+        left: 20px;
+        top: 22px;
+        font-size: 11px;
+      }
+
+      .strip {
+        top: calc(44 * var(--u));
+        gap: calc(56 * var(--u));
+        padding-left: 22px;
+      }
+
+      .lead-block {
+        flex-direction: column;
+        gap: calc(18 * var(--u));
+      }
+
+      .lead-headline {
+        font-size: calc(46 * var(--u));
+      }
+
+      .lead-paragraphs {
+        width: calc(300 * var(--u));
+        font-size: calc(13 * var(--u));
+        gap: calc(10 * var(--u));
+      }
+
+      .service-card {
+        width: calc(250 * var(--u));
+        padding-inline: calc(24 * var(--u));
+      }
+
+      .card-title {
+        font-size: calc(26 * var(--u));
+      }
+
+      .card-body {
+        font-size: calc(13 * var(--u));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .giant-letters,
+      .strip {
+        transform: none !important;
+      }
+
+      .speed-readout,
+      .services-pill {
+        opacity: 1 !important;
+        transform: translateX(-50%) !important;
+      }
+
+      .card-title,
+      .card-body {
+        background-image: none;
+        color: var(--white);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="track" id="track">
+    <nav class="kv-nav" aria-label="KV Navigation">
+      <a class="kv-logo" href="/">KV</a>
+      <div class="kv-nav-links">
+        <a class="kv-nav-link" href="#strip">&rarr; Menu</a>
+        <a class="kv-nav-link kv-follow" href="#strip">Follow</a>
+        <a class="kv-nav-pill" href="/">Work with us</a>
+      </div>
+    </nav>
+
+    <section class="scene" id="scene" aria-label="KV Freight Services">
+      <video
+        id="freightVideo"
+        class="freight-video"
+        muted
+        playsinline
+        preload="auto"
+        poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg"
+      ></video>
+
+      <div class="giant-letters" id="giantLetters" aria-hidden="true">OUR SERVICES</div>
+
+      <div class="speed-readout" id="speedReadout">00 KM/H</div>
+
+      <div class="band">
+        <div class="strip" id="strip">
+          <div class="lead-block">
+            <h1 class="lead-headline">
+              <span>EVERYTHING YOUR</span><br />
+              <span>FREIGHT NEEDS.</span>
+              <span class="cobalt">UNDER ONE GROUP.</span>
+            </h1>
+            <div class="lead-paragraphs">
+              <p>
+                From air to sea, from customs clearance to the last mile, we bring
+                decades of practice to every freight discipline.
+              </p>
+              <p>
+                One integrated network means one partner, one point of contact and
+                full visibility from origin to destination.
+              </p>
+            </div>
+          </div>
+
+          <div class="cards-row">
+            <article class="service-card">
+              <svg class="card-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M27.5 10.5 18 14.5 9.5 8.5 7 11l6.8 6.8-4.5 2-4-2-2.2 2.2 4.8 4.2 4.2 4.8 2.2-2.2-2-4 2-4.5 6.8 6.8 2.5-2.5-6-8.5 4-9.5a2.2 2.2 0 0 0-3.1-3.1Z" />
+              </svg>
+              <h2 class="card-title">Air<br />freight</h2>
+              <p class="card-body">
+                Express, priority and deferred options across global lanes, booked and
+                tracked end to end.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <svg class="card-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 24l14-6 14 6-3 7H8l-3-7Z" />
+                <path d="M10 18v-6h18v6" />
+                <path d="M15 12V7h8v5" />
+                <path d="M4 33c3 1.5 6 1.5 9 0s6-1.5 9 0 6 1.5 9 0" />
+              </svg>
+              <h2 class="card-title">Ocean<br />freight</h2>
+              <p class="card-body">
+                FCL and LCL sailings on every major trade lane, with carrier choice
+                based on cost and transit time.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <svg class="card-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5h14l7 7v21H9V5Z" />
+                <path d="M23 5v7h7" />
+                <path d="m14 22 3.5 3.5L25 18" />
+              </svg>
+              <h2 class="card-title">Customs<br />brokerage</h2>
+              <p class="card-body">
+                Licensed in-house brokers for classification, duties and inspections,
+                so goods clear first time.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <svg class="card-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15 19 6l15 9v17H4V15Z" />
+                <path d="M11 32V20h16v12" />
+                <path d="M15 26h8" />
+              </svg>
+              <h2 class="card-title">Warehousing<br />and 3PL</h2>
+              <p class="card-body">
+                Bonded and general storage, pick and pack, and distribution that plugs
+                straight into transport.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <svg class="card-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 4v7" />
+                <path d="M19 11a3 3 0 1 1-3 3" />
+                <path d="M11 19h16l2 13H9l2-13Z" />
+                <path d="M19 17v2" />
+              </svg>
+              <h2 class="card-title">Project<br />cargo</h2>
+              <p class="card-body">
+                Oversized and heavy-lift moves, engineered, permitted and escorted from
+                factory to foundation.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <a class="services-pill" href="#strip">Our services</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const URL_1080 =
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4";
+      const URL_720 =
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4";
+
+      const A_VIEWPORTS = 2.4;
+      const track = document.getElementById("track");
+      const scene = document.getElementById("scene");
+      const video = document.getElementById("freightVideo");
+      const giantLetters = document.getElementById("giantLetters");
+      const strip = document.getElementById("strip");
+      const readout = document.getElementById("speedReadout");
+      const cards = Array.from(document.querySelectorAll(".service-card"));
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let bViewports = 1.6;
+      let stripWidth = 1800;
+      let lettersWidth = 1600;
+      let curTime = 0;
+      let targetTime = 0;
+      let pendingSeek = false;
+      let activeSrc = "";
+
+      let lastScrollY = window.scrollY;
+      let lastStamp = performance.now();
+      let smoothedSpeed = 0;
+      let overrideSpeed = null;
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function selectVideoSource() {
+        const nextSrc = vw <= 900 ? URL_720 : URL_1080;
+        if (nextSrc !== activeSrc) {
+          activeSrc = nextSrc;
+          video.src = nextSrc;
+          video.load();
+        }
+      }
+
+      function layout() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        selectVideoSource();
+
+        const isPortraitOrNarrow = vw < 768 || vw <= vh;
+        let clipW, clipH, clipLeft, clipTop;
+
+        if (isPortraitOrNarrow) {
+          clipW = 1.55 * vw;
+          clipH = clipW * (1080 / 1920);
+          clipLeft = 0.5 * vw - 0.4 * clipW;
+          clipTop = 0.36 * vh - 0.448 * clipH;
+        } else {
+          const scale = Math.max(vw / 1920, vh / 1080);
+          clipW = 1920 * scale;
+          clipH = 1080 * scale;
+          clipLeft = (vw - clipW) / 2;
+          clipTop = (vh - clipH) / 2;
+        }
+
+        video.style.width = clipW + "px";
+        video.style.height = clipH + "px";
+        video.style.left = clipLeft + "px";
+        video.style.top = clipTop + "px";
+
+        const edgePx = clipTop + 0.448 * clipH;
+        const clipSplitPx = clipTop + 0.55 * clipH;
+        document.documentElement.style.setProperty("--edge-px", edgePx + "px");
+        document.documentElement.style.setProperty("--clip-split-px", clipSplitPx + "px");
+
+        stripWidth = strip.scrollWidth;
+        lettersWidth = giantLetters.scrollWidth;
+        bViewports = ((stripWidth + 0.45 * vw) / vw) * 1.1;
+        track.style.height = (1 + A_VIEWPORTS + bViewports) * vh + "px";
+      }
+
+      video.addEventListener("seeked", function () {
+        if (pendingSeek && Math.abs(video.currentTime - targetTime) > 1 / 60) {
+          pendingSeek = false;
+          try {
+            video.currentTime = targetTime;
+          } catch {}
+        }
+      });
+
+      function renderScrollState(scrollY, forcedSpeed) {
+        const aPx = A_VIEWPORTS * vh;
+        const bPx = bViewports * vh;
+        const q = clamp(scrollY / aPx, 0, 1);
+
+        const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 4.04;
+        targetTime = q * Math.max(0, duration - 1 / 48);
+
+        document.documentElement.style.setProperty("--ph", q >= 0.94 ? "1" : "0");
+
+        const r = clamp((scrollY - aPx) / bPx, 0, 1);
+        const stripX = vw - r * (stripWidth + 0.45 * vw);
+        const lettersX = vw - r * (lettersWidth + vw);
+
+        strip.style.transform = "translate3d(" + stripX.toFixed(2) + "px, 0, 0)";
+        giantLetters.style.transform = "translate3d(" + lettersX.toFixed(2) + "px, 0, 0)";
+
+        cards.forEach(function (card) {
+          const cardLeft = card.getBoundingClientRect().left;
+          const s = clamp((0.98 - cardLeft / vw) / 0.3, -0.4, 1.6) * 100;
+          card.style.setProperty("--s", s.toFixed(2));
+        });
+
+        const shownSpeed = forcedSpeed !== null ? forcedSpeed : smoothedSpeed;
+        const kmh = clamp(Math.round(shownSpeed), 0, 99);
+        readout.textContent = String(kmh).padStart(2, "0") + " KM/H";
+      }
+
+      function tick(now) {
+        const y = window.scrollY;
+        const dt = Math.max(8, now - lastStamp);
+        const rawSpeed = (Math.abs(y - lastScrollY) / (dt / 1000)) / 32;
+        smoothedSpeed += (rawSpeed - smoothedSpeed) * 0.18;
+        lastScrollY = y;
+        lastStamp = now;
+
+        renderScrollState(y, overrideSpeed);
+
+        curTime += (targetTime - curTime) * 0.2;
+        if (video.readyState >= 1) {
+          const diff = Math.abs(video.currentTime - curTime);
+          if (diff > 1 / 60) {
+            if (!video.seeking) {
+              pendingSeek = false;
+              video.currentTime = curTime;
+            } else {
+              pendingSeek = true;
+            }
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // Deterministic recorder mode (?rec=1)
+      function cubicBezierValue(t, p1x, p1y, p2x, p2y) {
+        function sampleX(u) {
+          return ((1 - u) * (1 - u) * 3 * p1x + (1 - u) * 3 * u * p2x + u * u) * u;
+        }
+        function sampleY(u) {
+          return ((1 - u) * (1 - u) * 3 * p1y + (1 - u) * 3 * u * p2y + u * u) * u;
+        }
+        let lo = 0, hi = 1, u = t;
+        for (let i = 0; i < 12; i += 1) {
+          u = (lo + hi) * 0.5;
+          if (sampleX(u) < t) lo = u;
+          else hi = u;
+        }
+        return sampleY(u);
+      }
+
+      function recProgressAt(t) {
+        const frac = clamp(t / 11, 0, 1);
+        if (frac <= 0.04) return 0;
+        if (frac >= 0.96) return 1;
+        const norm = (frac - 0.04) / 0.92;
+        return cubicBezierValue(norm, 0.4, 0.05, 0.55, 0.95);
+      }
+
+      window.__recTime = function (vid, t) {
+        const prog = recProgressAt(t);
+        const totalScroll = (A_VIEWPORTS + bViewports) * vh;
+        const targetY = prog * totalScroll;
+        const nextProg = recProgressAt(t + 0.04);
+        const dY = Math.abs((nextProg - prog) * totalScroll);
+        overrideSpeed = (dY / 0.04) / 32;
+
+        window.scrollTo(0, targetY);
+        renderScrollState(targetY, overrideSpeed);
+        curTime = targetTime;
+        if (vid && vid.readyState >= 1) {
+          vid.currentTime = curTime;
+        }
+        return curTime;
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("rec") === "1") {
+        const anim = document.documentElement.animate(
+          [{ opacity: 1 }, { opacity: 1 }],
+          { duration: 11000, fill: "forwards" }
+        );
+        const stepRec = () => {
+          const currentSec = (Number(anim.currentTime) || 0) / 1000;
+          window.__recTime(video, currentSec);
+          if (currentSec < 11) requestAnimationFrame(stepRec);
+        };
+        requestAnimationFrame(stepRec);
+      }
+
+      window.addEventListener("resize", layout, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(layout);
+      }
+      layout();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

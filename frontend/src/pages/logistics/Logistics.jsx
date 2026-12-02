@@ -21,6 +21,7 @@ import {
 import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
+import CargoShipAnimation from "../../components/logistics/CargoShipAnimation";
 
 function Logistics({ embedded = false }) {
   const [formData, setFormData] = useState({
@@ -178,38 +179,47 @@ function Logistics({ embedded = false }) {
   const Wrapper = embedded ? "div" : "main";
 
   return (
-    <div id="logistics" className={embedded ? "bg-white text-gray-900" : "min-h-screen bg-white text-gray-900"}>
+    <div id="logistics" className={embedded ? "bg-white text-[#172033]" : "min-h-screen bg-white text-[#172033]"}>
       {!embedded && <Navbar />}
 
-      <Wrapper>
+      <Wrapper id={!embedded ? "main-content" : undefined} className={!embedded ? "pt-20" : undefined}>
         {/* ================= HERO SECTION ================= */}
-        <section className="relative flex min-h-[600px] items-center overflow-hidden ">
+        <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[#101C35]">
           <div
-            className="absolute inset-0 h-full w-full object-cover opacity-90"
+            className="absolute inset-0 h-full w-full bg-cover bg-center opacity-50"
             style={{
               backgroundImage:
                 "url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1800')",
             }}
           />
 
-
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#091122] via-[#101C35]/85 to-transparent" />
 
           <div className="relative mx-auto w-full max-w-7xl px-6 py-24">
             <div className="max-w-3xl">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-300">
-                <Globe size={16} aria-hidden="true" />
+              {!embedded && <BackButton to="/" label="Back to Home" className="mb-6" />}
+              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D6A84F]/40 bg-[#D6A84F]/15 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#E4C076]">
+                <Globe size={15} aria-hidden="true" />
                 GLOBAL LOGISTICS &amp; FREIGHT
               </span>
 
-              <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-6xl">
-                Seamless Cargo
-                <span className="block text-sky-400">
-                  Across Every Corridor.
-                </span>
-              </h1>
+              {embedded ? (
+                <h2 className="font-editorial mb-6 text-4xl font-bold leading-tight text-white md:text-6xl">
+                  Seamless Cargo
+                  <span className="block text-[#D6A84F]">
+                    Across Every Corridor.
+                  </span>
+                </h2>
+              ) : (
+                <h1 className="font-editorial mb-6 text-4xl font-bold leading-tight text-white md:text-6xl">
+                  Seamless Cargo
+                  <span className="block text-[#D6A84F]">
+                    Across Every Corridor.
+                  </span>
+                </h1>
+              )}
 
-              <p className="mb-8 max-w-2xl text-lg leading-8 text-gray-300">
+              <p className="mb-8 max-w-2xl text-lg leading-8 text-slate-200">
                 Coordinate ocean FCL/LCL shipping, priority air freight,
                 bonded warehousing, and customs clearance with end-to-end
                 shipment milestone visibility.
@@ -218,7 +228,7 @@ function Logistics({ embedded = false }) {
               <div className="flex flex-wrap gap-4">
                 <a
                   href={embedded ? "#contact" : "#logistics-enquiry"}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-4 font-semibold text-white transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#D6A84F] px-7 py-3.5 text-sm font-semibold text-[#101C35] transition hover:bg-[#E4C076]"
                 >
                   Request Freight Quote
                   <ArrowRight size={18} aria-hidden="true" />
@@ -226,7 +236,7 @@ function Logistics({ embedded = false }) {
 
                 <a
                   href="#logistics-services"
-                  className="rounded-lg border border-white/40 px-7 py-4 font-semibold text-white transition hover:bg-white hover:text-gray-900"
+                  className="rounded-xl border border-white/35 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#101C35]"
                 >
                   Explore Logistics Services
                 </a>
@@ -234,6 +244,8 @@ function Logistics({ embedded = false }) {
             </div>
           </div>
         </section>
+
+        <CargoShipAnimation id="logistics-voyage" />
 
         {/* ================= INTRODUCTION ================= */}
         <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-2 md:items-center">

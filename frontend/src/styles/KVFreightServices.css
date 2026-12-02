@@ -1,0 +1,306 @@
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+.kv-freight-section {
+  --kv-white: #ffffff;
+  --kv-ink: #111111;
+  --kv-cobalt: #2f63ff;
+  --kv-letters: #e9e9e9;
+  --u: min(calc(100vw / 1440), calc(100vh / 960));
+  --kv-edge-px: 50vh;
+  --kv-split-px: 55vh;
+  --kv-ph: 0;
+  position: relative;
+  width: 100%;
+  background: var(--kv-white);
+  color: var(--kv-ink);
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+.kv-sticky-scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #fff 0,
+    #fff var(--kv-split-px),
+    #111 var(--kv-split-px),
+    #111 100%
+  );
+}
+
+.kv-freight-video {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  background: #fff;
+  pointer-events: none;
+}
+
+.kv-giant-letters {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - var(--kv-edge-px));
+  z-index: 2;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: calc(330 * var(--u));
+  line-height: 0.8;
+  color: var(--kv-letters);
+  white-space: nowrap;
+  mix-blend-mode: darken;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform: translate3d(100vw, 0, 0);
+}
+
+.kv-speed-readout {
+  position: absolute;
+  left: calc(26 * var(--u));
+  top: calc(92 * var(--u));
+  z-index: 5;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 400;
+  font-size: calc(10.5 * var(--u));
+  letter-spacing: 0.08em;
+  color: var(--kv-ink);
+  opacity: var(--kv-ph);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.kv-band {
+  position: absolute;
+  top: var(--kv-edge-px);
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 4;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+.kv-strip {
+  position: relative;
+  top: calc(76 * var(--u));
+  display: flex;
+  align-items: flex-start;
+  gap: calc(120 * var(--u));
+  color: var(--kv-white);
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(100vw, 0, 0);
+  pointer-events: auto;
+}
+
+.kv-lead-block {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(64 * var(--u));
+  flex-shrink: 0;
+}
+
+.kv-lead-headline {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: calc(64 * var(--u));
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--kv-white);
+  white-space: nowrap;
+}
+
+.kv-lead-headline .cobalt {
+  display: block;
+  color: var(--kv-cobalt);
+}
+
+.kv-lead-paragraphs {
+  width: calc(250 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+  font-family: "Archivo", sans-serif;
+  font-weight: 400;
+  font-size: calc(12 * var(--u));
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.kv-cards-row {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.kv-service-card {
+  width: calc(270 * var(--u));
+  padding-inline: calc(30 * var(--u));
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  --s: -40;
+}
+
+.kv-service-card:first-child {
+  border-left: none;
+}
+
+.kv-card-icon {
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  color: var(--kv-white);
+  flex-shrink: 0;
+}
+
+.kv-card-title,
+.kv-card-body {
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff calc(var(--s) * 1% - 34%),
+    var(--kv-cobalt) calc(var(--s) * 1% - 6%),
+    transparent calc(var(--s) * 1% + 26%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kv-card-title {
+  margin-top: calc(22 * var(--u));
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: calc(26 * var(--u));
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+.kv-card-body {
+  margin-top: calc(14 * var(--u));
+  font-family: "Archivo", sans-serif;
+  font-weight: 400;
+  font-size: calc(12.4 * var(--u));
+  line-height: 1.5;
+}
+
+.kv-services-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(36 * var(--u));
+  transform: translateX(-50%) translateY(calc((1 - var(--kv-ph)) * 24px));
+  opacity: var(--kv-ph);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: calc(9 * var(--u)) calc(20 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  font-family: "Archivo", sans-serif;
+  font-weight: 500;
+  font-size: calc(10 * var(--u));
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kv-white);
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+@media (max-width: 767px), (orientation: portrait) {
+  .kv-freight-section {
+    --u: min(calc(100vw / 430), 1.4px);
+  }
+
+  .kv-giant-letters {
+    font-size: calc(180 * var(--u));
+  }
+
+  .kv-speed-readout {
+    left: 20px;
+    top: 88px;
+    font-size: 11px;
+  }
+
+  .kv-strip {
+    top: calc(44 * var(--u));
+    gap: calc(56 * var(--u));
+    padding-left: 22px;
+  }
+
+  .kv-lead-block {
+    flex-direction: column;
+    gap: calc(18 * var(--u));
+  }
+
+  .kv-lead-headline {
+    font-size: calc(46 * var(--u));
+  }
+
+  .kv-lead-paragraphs {
+    width: calc(300 * var(--u));
+    font-size: calc(13 * var(--u));
+    gap: calc(10 * var(--u));
+  }
+
+  .kv-service-card {
+    width: calc(250 * var(--u));
+    padding-inline: calc(24 * var(--u));
+  }
+
+  .kv-card-title {
+    font-size: calc(26 * var(--u));
+  }
+
+  .kv-card-body {
+    font-size: calc(13 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kv-giant-letters,
+  .kv-strip {
+    transform: none !important;
+  }
+
+  .kv-speed-readout {
+    opacity: 1 !important;
+  }
+
+  .kv-services-pill {
+    opacity: 1 !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .kv-card-title,
+  .kv-card-body {
+    background-image: none;
+    color: var(--kv-white);
+  }
+}

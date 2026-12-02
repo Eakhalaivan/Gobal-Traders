@@ -1,17 +1,49 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
+
+@theme {
+  --color-navy-950: #091122;
+  --color-navy-900: #101C35;
+  --color-navy-800: #172748;
+  --color-royal-700: #1D3E6B;
+  --color-royal-600: #244B80;
+  --color-royal-500: #3362A3;
+  --color-gold-600: #B98B32;
+  --color-gold-500: #D6A84F;
+  --color-gold-400: #E4C076;
+  --color-gold-100: #FBF4E4;
+  --color-surface: #F7F8FA;
+  --color-ink: #172033;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   html,
   body {
     margin: 0;
     padding: 0;
     width: 100%;
     min-height: 100%;
-    background-color: #ffffff;
-    color: #111827;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F7F8FA;
+    color: #172033;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   #root {
@@ -21,267 +53,138 @@
     flex-direction: column;
     text-align: left;
   }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #D6A84F;
+    outline-offset: 2px;
+  }
 }
 
-@layer components {
-  .contact-container {
-    width: 100%;
-    max-width: 80rem;
-    margin-inline: auto;
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.18;
+  }
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -120%;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  transform: translate3d(-45%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.card-sheen:hover::after {
+  opacity: 1;
+  transform: translate3d(45%, 0, 0);
+}
+
+.link-gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-gold-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #D6A84F, #E4C076);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-gold-underline:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-route-dash {
+    animation: routeDash 5s linear infinite;
   }
 
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: start;
+  .animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
   }
 
-  @media (min-width: 1024px) {
-    .contact-grid {
-      grid-template-columns: 5fr 7fr;
-      gap: 3rem;
-    }
+  .animate-ambient-drift {
+    animation: ambientDrift 14s ease-in-out infinite;
   }
 
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .animate-beacon {
+    animation: pulseBeacon 2.6s ease-in-out infinite;
   }
+}
 
-  .info-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: #f59e0b;
-  }
-
-  .contact-info h3 {
-    font-size: 1.875rem;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .contact-info > p {
-    color: #d1d5db;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-  }
-
-  .contact-detail {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .contact-icon-box {
-    display: flex;
-    height: 2.75rem;
-    width: 2.75rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.75rem;
-    background: rgba(255, 255, 255, 0.08);
-    color: #fbbf24;
-  }
-
-  .contact-detail h6 {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #9ca3af;
-  }
-
-  .contact-detail p {
-    font-size: 0.9375rem;
-    color: #f9fafb;
-  }
-
-  .contact-social {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding-top: 0.5rem;
-  }
-
-  .contact-social a {
-    display: inline-flex;
-    height: 2.5rem;
-    width: 2.5rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    transition: background-color 0.2s, border-color 0.2s;
-  }
-
-  .contact-social a:hover {
-    background-color: #ffffff;
-    border-color: #ffffff;
-    color: #000000;
-  }
-
-  .contact-form-card {
-    border-radius: 1rem;
-    background: #ffffff;
-    padding: 2rem;
-    color: #111827;
-  }
-
-  .contact-form-card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #111827;
-  }
-
-  .contact-form-card > p {
-    margin-top: 0.375rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.875rem;
-    color: #6b7280;
-  }
-
-  .contact-form-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.125rem;
-  }
-
-  .contact-row-2col {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .contact-row-2col {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-  }
-
-  .form-label {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #111827;
-  }
-
-  .required-star {
-    color: #dc2626;
-  }
-
-  .form-control {
-    width: 100%;
-    border-radius: 0.625rem;
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    padding: 0.6875rem 0.875rem;
-    font-size: 0.875rem;
-    color: #111827;
-    outline: none;
-  }
-
-  .form-control:focus {
-    border-color: #111827;
-  }
-
-  .form-control.is-invalid {
-    border-color: #dc2626;
-  }
-
-  .form-control.is-valid {
-    border-color: #059669;
-  }
-
-  .invalid-feedback {
-    font-size: 0.75rem;
-    color: #dc2626;
-  }
-
-  .attachment-hint {
-    font-size: 0.75rem;
-    color: #6b7280;
-  }
-
-  .contact-status-alert {
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 0.625rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-
-  .status-success {
-    background: #ecfdf5;
-    color: #065f46;
-  }
-
-  .status-error {
-    background: #fef2f2;
-    color: #991b1b;
-  }
-
-  .status-loading {
-    background: #eff6ff;
-    color: #1e40af;
-  }
-
-  .contact-submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.625rem;
-    background: #111827;
-    padding: 0.8125rem 1.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #ffffff;
-    cursor: pointer;
-  }
-
-  .contact-submit:hover {
-    background: #000000;
-  }
-
-  .velora-footer {
-    border-top: 1px solid #e5e7eb;
-    background: #0a0a0a;
-    padding: 2.5rem 1.5rem;
-    color: #d1d5db;
-    text-align: center;
-  }
-
-  .footer-container {
-    max-width: 80rem;
-    margin-inline: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .velora-footer h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: #ffffff;
-  }
-
-  .footer-copy {
-    font-size: 0.75rem;
-    color: #9ca3af;
+@media (prefers-reduced-motion: reduce) {
+  .card-sheen::after,
+  .link-gold-underline::after {
+    display: none;
   }
 }

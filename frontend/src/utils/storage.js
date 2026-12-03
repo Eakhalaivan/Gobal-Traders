@@ -48,6 +48,29 @@ export function initTradeStorage() {
   const existingProducts = readStorage(STORAGE_KEYS.PRODUCTS, null);
   if (!Array.isArray(existingProducts) || existingProducts.length === 0) {
     writeStorage(STORAGE_KEYS.PRODUCTS, INITIAL_PRODUCTS);
+  } else {
+    const initialById = new Map(INITIAL_PRODUCTS.map((p) => [String(p.id), p]));
+    let changed = false;
+    const upgraded = existingProducts.map((item) => {
+      const fresh = initialById.get(String(item.id));
+      if (!fresh) return item;
+      const isLegacyOrMissing =
+        !item.image ||
+        item.image.startsWith("https://thumb.wikimedia.org/") ||
+        item.image.startsWith("https://upload.wikimedia.org/");
+      if (isLegacyOrMissing && fresh.image && item.image !== fresh.image) {
+        changed = true;
+        return {
+          ...item,
+          image: fresh.image,
+          imageSourceNote: fresh.imageSourceNote || "",
+        };
+      }
+      return item;
+    });
+    if (changed) {
+      writeStorage(STORAGE_KEYS.PRODUCTS, upgraded);
+    }
   }
 
   const existingCategories = readStorage(STORAGE_KEYS.CATEGORIES, null);

@@ -157,7 +157,7 @@ function About({ embedded = false }) {
                 <ParallaxMedia
                   src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1100"
                   alt="Container shipping terminal operations"
-                  className="h-[460px] rounded-3xl border border-slate-200 shadow-2xl"
+                  className="h-[300px] rounded-3xl border border-slate-200 shadow-2xl sm:h-[380px] lg:h-[460px]"
                   range={26}
                 />
 
@@ -166,7 +166,7 @@ function About({ embedded = false }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
-                  className="card-sheen mt-4 rounded-2xl border border-[#D6A84F]/40 bg-[#101C35] p-5 text-white shadow-xl sm:absolute sm:-bottom-6 sm:right-6 sm:mt-0 sm:w-64"
+                  className="card-sheen z-10 mt-4 rounded-2xl border border-[#D6A84F]/40 bg-[#101C35] p-5 text-white shadow-xl sm:absolute sm:-bottom-6 sm:right-6 sm:mt-0 sm:w-64"
                 >
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D6A84F]">
                     <Clock size={16} aria-hidden="true" />

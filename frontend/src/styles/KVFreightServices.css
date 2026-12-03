@@ -281,6 +281,10 @@
   .kv-card-body {
     font-size: calc(13 * var(--u));
   }
+
+  .kv-services-pill {
+    bottom: max(22px, env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

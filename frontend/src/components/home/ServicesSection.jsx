@@ -79,7 +79,7 @@ const TRADE_SERVICES = [
     title: "Global Distribution",
     description:
       "Regional fulfillment across Asia-Pacific, Europe, Middle East, and the Americas with milestone visibility.",
-    to: "/#network",
+    to: "/#maritime-voyage",
     tag: "45+ Markets",
   },
 ];

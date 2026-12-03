@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 
 const BACK_VARIANTS = {
@@ -12,13 +13,13 @@ const BACK_VARIANTS = {
 
 const BUTTON_VARIANTS = {
   primary:
-    "bg-slate-900 text-white border border-slate-900 shadow-sm hover:bg-slate-800 hover:shadow-md",
+    "bg-slate-900 text-white border border-slate-900 shadow-sm hover:bg-slate-800 hover:shadow-lg",
   accent:
-    "bg-blue-600 text-white border border-blue-600 shadow-sm hover:bg-blue-700 hover:shadow-md",
+    "bg-blue-600 text-white border border-blue-600 shadow-sm hover:bg-blue-700 hover:shadow-lg",
   orange:
-    "bg-orange-500 text-white border border-orange-500 shadow-sm hover:bg-orange-600 hover:shadow-md",
+    "bg-orange-500 text-white border border-orange-500 shadow-sm hover:bg-orange-600 hover:shadow-lg",
   secondary:
-    "bg-white text-slate-800 border border-slate-300 shadow-sm hover:bg-slate-50 hover:border-slate-400",
+    "bg-white text-slate-800 border border-slate-300 shadow-sm hover:bg-slate-50 hover:border-slate-400 hover:shadow-md",
   ghost:
     "bg-transparent text-slate-700 border border-transparent hover:bg-slate-100 hover:text-slate-900",
 };
@@ -30,6 +31,7 @@ export function BackButton({
   className = "",
 }) {
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
 
   const handleBack = () => {
     if (to === -1) {
@@ -40,18 +42,25 @@ export function BackButton({
   };
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={handleBack}
-      className={`group inline-flex min-h-[42px] items-center gap-2.5 rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+      whileHover={prefersReducedMotion ? undefined : { x: -3 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+      transition={{ type: "spring", stiffness: 420, damping: 24 }}
+      className={`group relative inline-flex min-h-[42px] items-center gap-2.5 overflow-hidden rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
         BACK_VARIANTS[variant] || BACK_VARIANTS.glass
       } ${className}`}
     >
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-current/10 transition-transform duration-200 group-hover:-translate-x-0.5">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+      />
+      <span className="relative z-10 inline-flex h-6 w-6 items-center justify-center rounded-full bg-current/10 transition-transform duration-200 group-hover:-translate-x-1">
         <ArrowLeft size={15} aria-hidden="true" />
       </span>
-      <span>{label}</span>
-    </button>
+      <span className="relative z-10">{label}</span>
+    </motion.button>
   );
 }
 
@@ -61,8 +70,11 @@ export function Button({
   variant = "primary",
   size = "md",
   className = "",
+  disabled = false,
   ...props
 }) {
+  const prefersReducedMotion = useReducedMotion();
+
   const sizes = {
     sm: "min-h-[38px] px-4 py-2 text-xs",
     md: "min-h-[44px] px-5 py-2.5 text-sm",
@@ -70,15 +82,23 @@ export function Button({
   };
 
   return (
-    <button
+    <motion.button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 cursor-pointer active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+      disabled={disabled}
+      whileHover={prefersReducedMotion || disabled ? undefined : { y: -2 }}
+      whileTap={prefersReducedMotion || disabled ? undefined : { scale: 0.96 }}
+      transition={{ type: "spring", stiffness: 420, damping: 24 }}
+      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl font-semibold transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
         BUTTON_VARIANTS[variant] || BUTTON_VARIANTS.primary
       } ${sizes[size] || sizes.md} ${className}`}
       {...props}
     >
-      {children}
-    </button>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+      />
+      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
+    </motion.button>
   );
 }
 

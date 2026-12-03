@@ -756,7 +756,14 @@ function GlobeScene({
     []
   );
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
+    const aspect = state.size.width / Math.max(1, state.size.height);
+    const fitZ = Math.max(6.45, 6.45 / Math.max(0.55, aspect));
+    if (Math.abs(state.camera.position.z - fitZ) > 0.04) {
+      state.camera.position.z = fitZ;
+      state.camera.updateProjectionMatrix();
+    }
+
     if (!groupRef.current) return;
     if (!paused && !draggingRef.current) {
       targetRotRef.current.y += delta * 0.11;
@@ -952,7 +959,7 @@ function GlobeCanvas({
           <Canvas
             dpr={[1, 2]}
             shadows
-            camera={{ position: [0, 0, 5.45], fov: 44 }}
+            camera={{ position: [0, 0, 6.6], fov: 44 }}
             frameloop={inView ? "always" : "demand"}
             gl={{
               antialias: true,

@@ -4,7 +4,6 @@ import HeroSection from "../../components/home/HeroSection";
 import ServicesSection from "../../components/home/ServicesSection";
 import ProductsShowcase from "../../components/home/ProductsShowcase";
 import KVFreightServices from "../../components/services/KVFreightServices";
-import GlobalNetworkSection from "../../components/home/GlobalNetworkSection";
 import CargoShipAnimation from "../../components/logistics/CargoShipAnimation";
 import WhyChooseUsSection from "../../components/home/WhyChooseUsSection";
 import About from "../about/About";
@@ -23,7 +22,6 @@ function Home() {
         <Export embedded />
         <ProductsShowcase />
         <KVFreightServices />
-        <GlobalNetworkSection />
         <CargoShipAnimation />
         <WhyChooseUsSection />
         <ServicesSection />

@@ -579,8 +579,23 @@ function OceanVoyageScene({ progressRef, animate }) {
     });
   }, [routeCurve]);
 
-  useFrame(({ clock }) => {
+  useFrame((state) => {
+    const { clock, size, camera } = state;
     const elapsed = clock.getElapsedTime();
+
+    // Adapt camera framing seamlessly for portrait phones, tablets, and desktop screens
+    const aspect = size.width / Math.max(1, size.height);
+    const targetZ = aspect < 0.78 ? 16.5 : aspect < 1.18 ? 12.4 : 9.6;
+    const targetY = aspect < 0.78 ? 6.0 : aspect < 1.18 ? 4.7 : 3.8;
+    const targetFov = aspect < 0.78 ? 48 : aspect < 1.18 ? 44 : 40;
+    if (Math.abs(camera.position.z - targetZ) > 0.05) {
+      camera.position.set(0, targetY, targetZ);
+      camera.lookAt(0, 0.15, 0);
+      if ("fov" in camera && camera.fov !== targetFov) {
+        camera.fov = targetFov;
+        camera.updateProjectionMatrix();
+      }
+    }
 
     // Smoothly interpolate toward GSAP ScrollTrigger target progress (reverses seamlessly on scroll up)
     smoothedProgressRef.current +=

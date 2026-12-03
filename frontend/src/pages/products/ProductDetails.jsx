@@ -12,6 +12,7 @@ import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
 import MagneticButton from "../../components/common/MagneticButton";
+import ProductGrid from "../../components/products/ProductGrid";
 import { useTradeStore } from "../../hooks/useTradeStore";
 
 function ProductDetails() {
@@ -37,6 +38,9 @@ function ProductDetails() {
   if (!product) return null;
 
   const wishlisted = isWishlisted(product.id);
+  const relatedProducts = products
+    .filter((item) => item.id !== product.id && item.category === product.category)
+    .slice(0, 4);
 
   const handleEnquirySubmit = (e) => {
     e.preventDefault();
@@ -342,6 +346,15 @@ function ProductDetails() {
             </div>
           </aside>
         </div>
+
+        {relatedProducts.length > 0 && (
+          <section className="mt-16 border-t border-[#E7DCCB] pt-12">
+            <h2 className="font-editorial mb-6 text-2xl font-bold text-[#101C35] sm:text-3xl">
+              Related Commodities in {product.category}
+            </h2>
+            <ProductGrid products={relatedProducts} cardVariant="compact" />
+          </section>
+        )}
       </main>
 
       <Footer />

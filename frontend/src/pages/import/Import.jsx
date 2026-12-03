@@ -25,6 +25,7 @@ import {
   RevealBlock,
   TiltCard3D,
 } from "../../components/common/MotionPrimitives";
+import ProductGrid from "../../components/products/ProductGrid";
 import { useTradeStore } from "../../hooks/useTradeStore";
 
 const IMPORT_CAPABILITIES = [
@@ -414,37 +415,7 @@ function Import({ embedded = false }) {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {importCatalog.slice(0, 4).map((item) => (
-                    <Link
-                      key={item.id}
-                      to={`/products/${item.id}`}
-                      className="group overflow-hidden rounded-2xl border border-[#E7DCCB] bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#D6A84F] hover:shadow-md"
-                    >
-                      <div className="h-36 overflow-hidden rounded-xl bg-[#F5EFE6]">
-                        {item.image ? (
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-xs text-slate-500">
-                            Photo Pending Upload
-                          </div>
-                        )}
-                      </div>
-                      <p className="mt-3 text-[11px] font-bold uppercase tracking-wider text-[#244B80]">
-                        {item.category}
-                      </p>
-                      <h3 className="mt-1 font-bold text-[#101C35]">{item.name}</h3>
-                      <p className="mt-1 text-xs font-semibold text-[#B98B32]">
-                        Packing: {item.packing}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
+                <ProductGrid products={importCatalog.slice(0, 4)} cardVariant="compact" />
               </div>
             </section>
 

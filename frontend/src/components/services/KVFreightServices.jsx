@@ -45,6 +45,8 @@ function KVFreightServices() {
     let lastScrollY = window.scrollY;
     let lastStamp = performance.now();
     let smoothedSpeed = 0;
+    let smoothedLocalScroll = 0;
+    let cardOffsets = [];
     let rafId = 0;
 
     const selectVideoSource = () => {
@@ -94,6 +96,7 @@ function KVFreightServices() {
 
       stripWidth = strip.scrollWidth || 1800;
       lettersWidth = giantLetters.scrollWidth || 1600;
+      cardOffsets = cardRefs.current.map((card) => (card ? card.offsetLeft : 0));
       bViewports = ((stripWidth + 0.45 * vw) / vw) * 1.1;
       track.style.height = reducedMotionQuery.matches
         ? `${vh}px`
@@ -115,15 +118,27 @@ function KVFreightServices() {
 
     const tick = (now) => {
       const y = window.scrollY;
-      const dt = Math.max(8, now - lastStamp);
+      const dt = clamp(now - lastStamp, 4, 50);
       const rawSpeed = (Math.abs(y - lastScrollY) / (dt / 1000)) / 32;
-      smoothedSpeed += (rawSpeed - smoothedSpeed) * 0.18;
+      const speedEase = 1 - Math.exp(-dt * 0.012);
+      smoothedSpeed += (rawSpeed - smoothedSpeed) * speedEase;
       lastScrollY = y;
       lastStamp = now;
 
-      const trackTop = track.getBoundingClientRect().top;
+      const trackRect = track.getBoundingClientRect();
+      if (trackRect.top > vh + 120 || trackRect.bottom < -120) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
       const totalScrollable = (A_VIEWPORTS + bViewports) * vh;
-      const localScroll = clamp(-trackTop, 0, totalScrollable);
+      const targetLocalScroll = clamp(-trackRect.top, 0, totalScrollable);
+      const scrollEase = 1 - Math.exp(-dt * 0.014);
+      smoothedLocalScroll += (targetLocalScroll - smoothedLocalScroll) * scrollEase;
+      const localScroll =
+        Math.abs(targetLocalScroll - smoothedLocalScroll) < 0.25
+          ? targetLocalScroll
+          : smoothedLocalScroll;
 
       const aPx = A_VIEWPORTS * vh;
       const bPx = bViewports * vh;
@@ -142,9 +157,9 @@ function KVFreightServices() {
       strip.style.transform = `translate3d(${stripX.toFixed(2)}px, 0, 0)`;
       giantLetters.style.transform = `translate3d(${lettersX.toFixed(2)}px, 0, 0)`;
 
-      cardRefs.current.forEach((card) => {
+      cardRefs.current.forEach((card, i) => {
         if (!card) return;
-        const cardLeft = card.getBoundingClientRect().left;
+        const cardLeft = stripX + (cardOffsets[i] ?? card.offsetLeft);
         const s = clamp((0.98 - cardLeft / vw) / 0.3, -0.4, 1.6) * 100;
         card.style.setProperty("--s", s.toFixed(2));
       });
@@ -152,10 +167,11 @@ function KVFreightServices() {
       const kmh = clamp(Math.round(smoothedSpeed), 0, 99);
       readout.textContent = `${String(kmh).padStart(2, "0")} KM/H`;
 
-      curTime += (targetTime - curTime) * 0.2;
+      const videoEase = 1 - Math.exp(-dt * 0.016);
+      curTime += (targetTime - curTime) * videoEase;
       if (video.readyState >= 1) {
         const diff = Math.abs(video.currentTime - curTime);
-        if (diff > 1 / 60) {
+        if (diff > 1 / 42) {
           if (!video.seeking) {
             pendingSeek = false;
             video.currentTime = curTime;

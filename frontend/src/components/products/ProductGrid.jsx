@@ -1,7 +1,15 @@
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PackageSearch } from "lucide-react";
 import ProductCard from "./ProductCard";
 
-function ProductGrid({ products = [], onReset }) {
+function ProductGrid({
+  products = [],
+  onReset,
+  cardVariant = "default",
+  className = "",
+}) {
+  const prefersReducedMotion = useReducedMotion();
+
   if (products.length === 0) {
     return (
       <div className="rounded-2xl border border-gray-200 bg-white p-12 text-center shadow-sm">
@@ -30,11 +38,27 @@ function ProductGrid({ products = [], onReset }) {
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
-    </div>
+    <motion.div
+      layout
+      className={`grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4 ${className}`}
+    >
+      <AnimatePresence mode="popLayout">
+        {products.map((product, index) => (
+          <motion.div
+            key={product.id}
+            layout
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2) }}
+            className="h-full"
+          >
+            <ProductCard product={product} variant={cardVariant} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </motion.div>
   );
 }
 

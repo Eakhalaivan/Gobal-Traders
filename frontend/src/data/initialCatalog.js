@@ -31,8 +31,8 @@ export const INITIAL_PRODUCTS = [
     packing: "12 KG BOX",
     description:
       "Supplied trade listing packed in 12 KG export corrugated boxes. Product specification, origin, and verified image can be updated in the Admin Dashboard.",
-    image: "",
-    imageSourceNote: "No verified product photograph assigned yet",
+    image: "/images/products/product-1.jpg",
+    imageSourceNote: "Studio export packaging visual for BUSH 12 KG box",
     spellingNote: "Flagged for confirmation: unspecified 'BUSH' product name",
     tradeType: "Both",
     moq: "Configurable by Admin",
@@ -50,8 +50,7 @@ export const INITIAL_PRODUCTS = [
     packing: "10 KG BOX",
     description:
       "Traditional crispy black-gram papad/appalam wafers hygienically dried and bulk-packed for international grocery and foodservice importers.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Papad_02.jpg/960px-Papad_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-2.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -69,8 +68,7 @@ export const INITIAL_PRODUCTS = [
     packing: "16 KG BOX",
     description:
       "Aromatic clarified butter (ghee) prepared for wholesale culinary distribution and ethnic retail markets in 16 KG export boxes.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ghee.jpg/960px-Ghee.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-3.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -88,8 +86,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Cleaned and graded yellow split mung beans packed in durable 30 KG woven polypropylene (PP) export sacks.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Vigna.radiata.seeds.jpg/960px-Vigna.radiata.seeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-4.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'MOON DHALL' (Moong Dal)",
     tradeType: "Both",
     moq: "Configurable by Admin",
@@ -107,8 +104,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Uniformly graded dried white Kabuli chickpeas processed for bulk container export in 30 KG woven PP bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chickpeas_%281%29.jpg/960px-Chickpeas_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-5.jpg",
     spellingNote: "",
     tradeType: "Both",
     moq: "Configurable by Admin",
@@ -126,8 +122,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Sortex-cleaned black gram / split white urad dal sorted for moisture uniformity and packaged in 30 KG PP export sacks.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Vigna_mungo.jpg/960px-Vigna_mungo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-6.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'URID DHALL' (Urad Dal)",
     tradeType: "Both",
     moq: "Configurable by Admin",
@@ -145,8 +140,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Crisp roasted Bengal gram dal (chana dal) prized for chutney, snack manufacturing, and wholesale foodservice supply.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Chana_dal_cropped.jpg/960px-Chana_dal_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-7.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -164,8 +158,7 @@ export const INITIAL_PRODUCTS = [
     packing: "10 KG JUTE BAG",
     description:
       "Sun-cured whole dried red chillies selected for deep natural color and pungency, shipped in breathable 10 KG jute sacks.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Inle_Lake%2C_Dried_red_chili_%28chilli%29_pepper%2C_Capsicum_annuum%2C_Myanmar.jpg/960px-Inle_Lake%2C_Dried_red_chili_%28chilli%29_pepper%2C_Capsicum_annuum%2C_Myanmar.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-8.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -183,8 +176,7 @@ export const INITIAL_PRODUCTS = [
     packing: "16 KG BOX",
     description:
       "Full-bodied roast and chicory-blended instant coffee packed in bulk 16 KG master export boxes for retail distribution.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Instant_coffee.jpg/960px-Instant_coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-9.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -195,24 +187,24 @@ export const INITIAL_PRODUCTS = [
     price: "Configurable by Admin",
   },
   {
-    id: 10,
-    sku: "GT-CAT-010",
-    name: "JAGGERY",
-    category: "Beverages & Pantry",
-    packing: "4 KG BAG",
-    description:
-      "Natural unrefined cane jaggery blocks offering rich caramel notes, sealed in 4 KG food-safe export bags.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/1/13/Jaggery.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
-    spellingNote: "",
-    tradeType: "Export",
-    moq: "Configurable by Admin",
-    availableQuantity: "Configurable by Admin",
-    availability: "In Stock",
-    origin: "Configurable by Admin",
-    exportPackaging: "4 KG moisture-sealed pouch bag",
-    price: "Configurable by Admin",
-  },
+  id: 10,
+  sku: "GT-CAT-010",
+  name: "JAGGERY",
+  category: "Beverages & Pantry",
+  packing: "4 KG BAG",
+  description:
+    "Natural unrefined cane jaggery blocks offering rich caramel notes, sealed in 4 KG food-safe export bags.",
+  image:
+    "/images/products/product-10.jpg",
+  spellingNote: "",
+  tradeType: "Export",
+  moq: "Configurable by Admin",
+  availableQuantity: "Configurable by Admin",
+  availability: "In Stock",
+  origin: "Configurable by Admin",
+  exportPackaging: "4 KG moisture-sealed pouch bag",
+  price: "Configurable by Admin",
+},
   {
     id: 11,
     sku: "GT-CAT-011",
@@ -221,8 +213,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Aromatic whole green fennel seeds (sombu / saunf) cleaned for spice blenders and bulk culinary export in 30 KG PP bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Fennel-seeds.jpg/960px-Fennel-seeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-11.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -240,8 +231,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "High-essential-oil whole cumin seeds (jeera) machine-cleaned to export purity and packed in 30 KG PP bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Whole_Cumin_Seeds.jpg/960px-Whole_Cumin_Seeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-12.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -259,8 +249,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Uniform raw peanut kernels sorted for aflatoxin compliance and roasting grades in 30 KG PP bags.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/8/88/Peanuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    image: "/images/products/product-13.jpg",
     spellingNote: "",
     tradeType: "Both",
     moq: "Configurable by Admin",
@@ -278,8 +267,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Vibrant high-curcumin golden turmeric supplied for global spice traders in heavy-duty 30 KG PP export bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Turmeric_powder.jpg/960px-Turmeric_powder.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-14.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'TERMARIC' (Turmeric)",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -297,8 +285,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Tiny pungent oil-rich mustard seeds sorted for condiment, oil-pressing, and spice export in 30 KG PP sacks.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mustard_Seeds_in_a_plate_at_Reganigudem.jpg/960px-Mustard_Seeds_in_a_plate_at_Reganigudem.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-15.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'MUSTED' (Mustard Seeds)",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -316,8 +303,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Aromatic bold green cardamom pods harvested and graded for bakery, beverage, and spice buyers in 30 KG PP sacks.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Green_Cardamom_Pods.jpg/960px-Green_Cardamom_Pods.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-16.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'ELACHI' (Elaichi / Cardamom)",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -335,8 +321,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Extra-long slender aromatic Basmati rice grains milled and sorted for international hospitality and retail chains in 30 KG PP bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Basmati_Rice_India%2C_raw.jpg/960px-Basmati_Rice_India%2C_raw.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-17.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'BASMATIC RICE' (Basmati Rice)",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -354,8 +339,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Short-grain parboiled South Indian idli rice milled for soft fermentation texture and bulk exported in 30 KG PP bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Parboiled_rice_drying.jpg/960px-Parboiled_rice_drying.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-18.jpg",
     spellingNote: "Variant note: commonly spelled 'Idli Rice'",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -373,8 +357,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Bold piperine-rich dried whole black peppercorns screened by bulk density for global food processing and retail packing.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Black_Pepper_Grains.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    image: "/images/products/product-19.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -392,8 +375,7 @@ export const INITIAL_PRODUCTS = [
     packing: "10 KG BAG",
     description:
       "Firm mature fresh red onions cured for shelf longevity and graded for export in aerated 10 KG mesh bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Red_onion.jpg/960px-Red_onion.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-20.jpg",
     spellingNote: "",
     tradeType: "Both",
     moq: "Configurable by Admin",
@@ -411,8 +393,7 @@ export const INITIAL_PRODUCTS = [
     packing: "10 KG BAG",
     description:
       "Aromatic red sambar shallots (small onions) hand-sorted for uniform bulb size and packed in 10 KG aerated export bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Shallots-Whole.jpg/960px-Shallots-Whole.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-21.jpg",
     spellingNote: "",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -430,8 +411,7 @@ export const INITIAL_PRODUCTS = [
     packing: "30 KG PP BAG",
     description:
       "Whole dried coriander seeds with citrusy aroma cleaned for spice millers and wholesalers in 30 KG PP bags.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Coriander_Seeds.jpg/960px-Coriander_Seeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-22.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'CORRIED SEED' (Coriander Seed)",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -449,8 +429,7 @@ export const INITIAL_PRODUCTS = [
     packing: "12 KG BOX",
     description:
       "Pure cold-pressed mustard cooking oil packaged in leak-proof containers inside 12 KG reinforced master export boxes.",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG/960px-Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    image: "/images/products/product-23.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'FORTUNE MUSTED OI' (Fortune Mustard Oil)",
     tradeType: "Export",
     moq: "Configurable by Admin",
@@ -468,8 +447,7 @@ export const INITIAL_PRODUCTS = [
     packing: "12 KG BOX",
     description:
       "Traditional cold-extracted sesame (gingelly) cooking oil packed in sealed retail bottles inside 12 KG export cartons.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/0/0a/Sesame_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    image: "/images/products/product-24.jpg",
     spellingNote: "Flagged for confirmation: supplied as 'IDTHYAM OIL' (Idhayam Oil)",
     tradeType: "Export",
     moq: "Configurable by Admin",

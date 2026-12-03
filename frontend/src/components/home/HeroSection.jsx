@@ -158,13 +158,13 @@ function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#D6A84F]/40 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#E4C076] backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D6A84F]/40 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E4C076] backdrop-blur-md sm:gap-2.5 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.22em]"
           >
-            <Globe size={14} className="text-[#D6A84F]" aria-hidden="true" />
+            <Globe size={14} className="shrink-0 text-[#D6A84F]" aria-hidden="true" />
             <span>Global Sourcing · Import · Export · Supply Chain</span>
           </motion.div>
 
-          <h1 className="font-editorial mt-7 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl xl:text-[4.25rem]">
+          <h1 className="font-editorial mt-6 text-3xl font-bold leading-[1.08] tracking-tight text-white sm:mt-7 sm:text-5xl md:text-6xl xl:text-[4.25rem]">
             <span className="block">
               {HEADLINE_LINE_1.map((word, idx) => (
                 <motion.span
@@ -226,29 +226,29 @@ function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 1.15 }}
-            className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/15 pt-7"
+            className="mt-10 grid max-w-2xl grid-cols-3 gap-2.5 border-t border-white/15 pt-6 sm:mt-12 sm:gap-4 sm:pt-7"
           >
             <div>
-              <dt className="text-xs uppercase tracking-wider text-slate-400">
+              <dt className="text-[10px] uppercase tracking-wider text-slate-400 sm:text-xs">
                 Global Corridors
               </dt>
-              <dd className="mt-1 font-editorial text-2xl font-bold text-[#D6A84F] sm:text-3xl">
+              <dd className="mt-1 font-editorial text-lg font-bold text-[#D6A84F] sm:text-2xl md:text-3xl">
                 45+ Nations
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wider text-slate-400">
+              <dt className="text-[10px] uppercase tracking-wider text-slate-400 sm:text-xs">
                 Vetted Suppliers
               </dt>
-              <dd className="mt-1 font-editorial text-2xl font-bold text-white sm:text-3xl">
+              <dd className="mt-1 font-editorial text-lg font-bold text-white sm:text-2xl md:text-3xl">
                 1,200+
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wider text-slate-400">
+              <dt className="text-[10px] uppercase tracking-wider text-slate-400 sm:text-xs">
                 On-Time Dispatch
               </dt>
-              <dd className="mt-1 font-editorial text-2xl font-bold text-white sm:text-3xl">
+              <dd className="mt-1 font-editorial text-lg font-bold text-white sm:text-2xl md:text-3xl">
                 98.7%
               </dd>
             </div>
@@ -262,7 +262,7 @@ function HeroSection() {
           transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="relative lg:col-span-5"
         >
-          <div className="relative mx-auto h-[380px] w-full max-w-[540px] sm:h-[460px] lg:h-[510px]">
+          <div className="relative mx-auto h-[310px] w-full max-w-[540px] sm:h-[440px] lg:h-[510px]">
             <GlobeCanvas className="h-full w-full" interactive />
           </div>
         </motion.div>

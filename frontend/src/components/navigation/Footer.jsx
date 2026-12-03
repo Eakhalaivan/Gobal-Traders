@@ -70,7 +70,7 @@ function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#network" onClick={(e) => handleFooterNav(e, "network")} className="link-gold-underline hover:text-[#D6A84F]">
+                <a href="#maritime-voyage" onClick={(e) => handleFooterNav(e, "maritime-voyage")} className="link-gold-underline hover:text-[#D6A84F]">
                   Global Trade Network
                 </a>
               </li>

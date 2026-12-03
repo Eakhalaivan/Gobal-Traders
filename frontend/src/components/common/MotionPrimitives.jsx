@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { smoothScrollTo } from "../../utils/scrollToSection";
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1];
 
@@ -36,10 +37,7 @@ export function ScrollProgressBar() {
   }, []);
 
   const handleTopClick = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    smoothScrollTo(0, { immediate: Boolean(prefersReducedMotion) });
   };
 
   return (

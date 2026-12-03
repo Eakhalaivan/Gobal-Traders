@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Globe, Menu, X } from "lucide-react";
 import { scrollToSection } from "../../utils/scrollToSection";
@@ -159,16 +159,6 @@ function Navbar() {
               );
             })}
           </ul>
-
-          {/* Desktop Right CTA */}
-          <div className="hidden shrink-0 items-center gap-3 lg:flex">
-            <Link
-              to="/products"
-              className="text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:text-[#D6A84F]"
-            >
-              Catalogue
-            </Link>
-          </div>
 
           {/* Mobile Menu Toggle */}
           <button

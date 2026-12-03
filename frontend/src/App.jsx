@@ -8,7 +8,8 @@ import Export from "./pages/export/Export";
 import Contact from "./pages/contact/Contact";
 import PageLoader from "./components/common/PageLoader";
 import { ScrollProgressBar } from "./components/common/MotionPrimitives";
-import { scrollToSection } from "./utils/scrollToSection";
+import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
+import { scrollToSection, smoothScrollTo } from "./utils/scrollToSection";
 
 const Categories = lazy(() => import("./pages/categories/Categories"));
 const Services = lazy(() => import("./pages/services/Services"));
@@ -30,7 +31,11 @@ function ScrollToTop() {
       }
       return;
     }
-    window.scrollTo(0, 0);
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
   }, [pathname, hash]);
   return null;
 }
@@ -78,10 +83,9 @@ function SpaceSectionScroll() {
       if (!target) return;
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - navOffset);
-      window.scrollTo({
-        top,
-        behavior: prefersReducedMotion ? "auto" : "smooth",
+      smoothScrollTo(target, {
+        offset: -navOffset,
+        immediate: prefersReducedMotion,
       });
     };
 
@@ -145,6 +149,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <SmoothScrollProvider />
         <PageLoader />
         <ScrollProgressBar />
         <ScrollToTop />

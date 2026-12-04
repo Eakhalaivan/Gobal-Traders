@@ -238,19 +238,7 @@ function Contact({ embedded = false }) {
                   })}
                 </div>
 
-                <RevealBlock delay={0.22}>
-                  <TiltCard3D className="card-sheen mt-8 rounded-2xl border border-[#D6A84F]/30 bg-[#101C35] p-6 text-white shadow-xl">
-                    <Globe size={28} className="text-[#D6A84F]" aria-hidden="true" />
-                    <h3 className="font-editorial mt-3 text-xl font-bold">
-                      Local Browser Persistence
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                      Submissions in this frontend-only build are saved locally in{" "}
-                      <code>localStorage</code> and are not sent to external servers
-                      or shared across devices.
-                    </p>
-                  </TiltCard3D>
-                </RevealBlock>
+                
               </div>
 
               <RevealBlock delay={0.12} className="w-full self-start rounded-2xl border border-[#E7DCCB] bg-white p-5 shadow-xl sm:p-7 lg:col-span-7">

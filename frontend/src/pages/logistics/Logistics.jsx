@@ -21,7 +21,7 @@ import {
 import Navbar from "../../components/navigation/Navbar";
 import Footer from "../../components/navigation/Footer";
 import BackButton from "../../components/common/Button";
-import CargoShipAnimation from "../../components/logistics/CargoShipAnimation";
+import OceanFreight3D from "../../components/ocean-freight/OceanFreight3D";
 
 function Logistics({ embedded = false }) {
   const [formData, setFormData] = useState({
@@ -245,7 +245,7 @@ function Logistics({ embedded = false }) {
           </div>
         </section>
 
-        <CargoShipAnimation id="logistics-voyage" />
+        <OceanFreight3D id="logistics-voyage" />
 
         {/* ================= INTRODUCTION ================= */}
         <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-2 md:items-center">

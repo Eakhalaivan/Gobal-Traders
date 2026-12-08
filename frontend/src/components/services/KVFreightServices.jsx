@@ -72,9 +72,9 @@ function KVFreightServices() {
       let clipTop;
 
       if (isNarrowOrPortrait) {
-        clipW = 1.55 * vw;
+        clipW = vw;
         clipH = clipW * (1080 / 1920);
-        clipLeft = 0.5 * vw - 0.4 * clipW;
+        clipLeft = 0;
         clipTop = 0.36 * vh - 0.448 * clipH;
       } else {
         const scale = Math.max(vw / 1920, vh / 1080);
@@ -101,6 +101,9 @@ function KVFreightServices() {
       track.style.height = reducedMotionQuery.matches
         ? `${vh}px`
         : `${(1 + A_VIEWPORTS + bViewports) * vh}px`;
+      if (window.__lenis) {
+        window.__lenis.resize();
+      }
     };
 
     const onSeeked = () => {

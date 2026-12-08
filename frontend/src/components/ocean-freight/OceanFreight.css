@@ -1,0 +1,301 @@
+.of3d-section {
+  --of-navy: #081224;
+  --of-navy-panel: rgba(8, 17, 36, 0.84);
+  --of-gold: #d6a84f;
+  --of-gold-soft: #e4c076;
+  --of-cyan: #38bdf8;
+  --of-blue: #2f63ff;
+  position: relative;
+  width: 100%;
+  height: 520vh;
+  background: linear-gradient(180deg, #071021 0%, #09152b 50%, #060e1d 100%);
+  color: #ffffff;
+}
+
+.of3d-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 580px;
+  overflow: hidden;
+}
+
+.of3d-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.of3d-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 13, 27, 0.72) 0%, transparent 24%, transparent 66%, rgba(6, 13, 27, 0.85) 100%),
+    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.14), transparent 46%);
+}
+
+.of3d-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.of3d-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.of3d-stage-card {
+  max-width: 32rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--of-navy-panel);
+  padding: 1rem 1.25rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.of3d-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--of-gold-soft);
+}
+
+.of3d-stage-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.14;
+  color: #ffffff;
+}
+
+.of3d-stage-sub {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.of3d-info-panel {
+  pointer-events: auto;
+  width: 22rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(214, 168, 79, 0.32);
+  background: var(--of-navy-panel);
+  padding: 1rem 1.15rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.of3d-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.12);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bae6fd;
+}
+
+.of3d-info-grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.75rem;
+}
+
+.of3d-info-label {
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.of3d-info-value {
+  margin-top: 0.12rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.of3d-info-value--gold {
+  color: var(--of-gold-soft);
+}
+
+.of3d-info-value--cyan {
+  color: var(--of-cyan);
+}
+
+.of3d-bottom-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.of3d-steps-row {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.of3d-step-pill {
+  border-radius: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 17, 36, 0.76);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.of3d-step-pill--active {
+  border-color: rgba(214, 168, 79, 0.75);
+  background: rgba(23, 39, 72, 0.92);
+}
+
+.of3d-step-num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--of-gold);
+}
+
+.of3d-step-name {
+  margin-top: 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.of3d-progress-rail {
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.of3d-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2f63ff 0%, #38bdf8 55%, #d6a84f 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+}
+
+.of3d-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: rgba(7, 16, 33, 0.92);
+  transition: opacity 0.45s ease;
+}
+
+@media (max-width: 900px) {
+  .of3d-section {
+    height: 420vh;
+  }
+
+  .of3d-overlay {
+    padding: 5.5rem 0.75rem 0.85rem;
+  }
+
+  .of3d-top-row {
+    gap: 0.5rem;
+  }
+
+  .of3d-info-panel {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.85rem;
+  }
+
+  .of3d-demo-badge {
+    padding: 0.12rem 0.45rem;
+    font-size: 0.54rem;
+  }
+
+  .of3d-info-grid {
+    margin-top: 0.45rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.28rem 0.4rem;
+  }
+
+  .of3d-info-label {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+
+  .of3d-info-value {
+    margin-top: 0.06rem;
+    font-size: 0.7rem;
+  }
+
+  .of3d-stage-card {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .of3d-stage-sub {
+    display: none;
+  }
+
+  .of3d-steps-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .of3d-step-pill {
+    padding: 0.35rem 0.3rem;
+  }
+
+  .of3d-step-name {
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .of3d-section {
+    height: 100vh;
+    min-height: 640px;
+  }
+
+  .of3d-sticky {
+    position: relative;
+  }
+}

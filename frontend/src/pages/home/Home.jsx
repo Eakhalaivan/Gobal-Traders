@@ -4,7 +4,7 @@ import HeroSection from "../../components/home/HeroSection";
 import ServicesSection from "../../components/home/ServicesSection";
 import ProductsShowcase from "../../components/home/ProductsShowcase";
 import KVFreightServices from "../../components/services/KVFreightServices";
-import CargoShipAnimation from "../../components/logistics/CargoShipAnimation";
+import OceanFreight3D from "../../components/ocean-freight/OceanFreight3D";
 import WhyChooseUsSection from "../../components/home/WhyChooseUsSection";
 import About from "../about/About";
 import Import from "../import/Import";
@@ -22,7 +22,7 @@ function Home() {
         <Import embedded />
         <Export embedded />
         <ProductsShowcase />
-        <CargoShipAnimation />
+        <OceanFreight3D id="maritime-voyage" />
         <WhyChooseUsSection />
         <ServicesSection />
         <Contact embedded />

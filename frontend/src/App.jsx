@@ -9,7 +9,10 @@ import Contact from "./pages/contact/Contact";
 import PageLoader from "./components/common/PageLoader";
 import { ScrollProgressBar } from "./components/common/MotionPrimitives";
 import SmoothScrollProvider from "./components/common/SmoothScrollProvider";
-import { scrollToSection, smoothScrollTo } from "./utils/scrollToSection";
+import {
+  scrollToSectionWithRetry,
+  smoothScrollTo,
+} from "./utils/scrollToSection";
 
 const Categories = lazy(() => import("./pages/categories/Categories"));
 const Services = lazy(() => import("./pages/services/Services"));
@@ -25,11 +28,7 @@ function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const id = hash.replace(/^#/, "");
-      if (!scrollToSection(id)) {
-        const timer = setTimeout(() => scrollToSection(id), 80);
-        return () => clearTimeout(timer);
-      }
-      return;
+      return scrollToSectionWithRetry(id);
     }
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });

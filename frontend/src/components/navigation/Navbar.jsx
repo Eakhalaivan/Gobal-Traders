@@ -40,33 +40,33 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll-spy for single-page sections when on "/"
+  // Scroll-spy for single-page sections when on "/" (works reliably for tall sections)
   useEffect(() => {
-    if (!isHomeRoute || typeof IntersectionObserver === "undefined") return;
+    if (!isHomeRoute) return;
 
-    const observedElements = SECTION_LINKS.map((item) =>
-      document.getElementById(item.sectionId)
-    ).filter(Boolean);
+    const updateActiveSection = () => {
+      const header = document.querySelector("header");
+      const offset = (header ? header.offsetHeight : 80) + 100;
 
-    if (observedElements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
+      let currentId = SECTION_LINKS[0].sectionId;
+      for (const item of SECTION_LINKS) {
+        const el = document.getElementById(item.sectionId);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentId = item.sectionId;
         }
-      },
-      {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.35, 0.6],
       }
-    );
+      setActiveSection(currentId);
+    };
 
-    observedElements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, [isHomeRoute]);
 
   useEffect(() => {

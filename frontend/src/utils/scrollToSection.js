@@ -10,9 +10,10 @@ export function smoothScrollTo(targetOrY, { offset = 0, immediate = false } = {}
   const shouldInstant = immediate || prefersReduced;
 
   if (typeof window !== "undefined" && window.__lenis && !shouldInstant) {
+    window.__lenis.resize();
     window.__lenis.scrollTo(targetOrY, {
       offset,
-      duration: 1.1,
+      duration: 1.05,
       easing: (t) => 1 - Math.pow(1 - t, 4),
     });
     return;
@@ -44,8 +45,12 @@ export function scrollToSection(sectionId) {
 
   const header = document.querySelector("header") || document.querySelector("nav");
   const headerHeight = header ? header.offsetHeight : 80;
+  const top = Math.max(
+    0,
+    window.scrollY + target.getBoundingClientRect().top - headerHeight + 2
+  );
 
-  smoothScrollTo(target, { offset: -headerHeight + 2 });
+  smoothScrollTo(top);
 
   if (window.location.pathname === "/") {
     const nextHash = id === "home" ? "" : `#${id}`;
@@ -53,4 +58,27 @@ export function scrollToSection(sectionId) {
   }
 
   return true;
+}
+
+/**
+ * Retry scrolling to a section after cross-route navigation (e.g. while AnimatePresence exits).
+ * Returns a cleanup function to cancel pending timers.
+ */
+export function scrollToSectionWithRetry(sectionId, maxWaitMs = 900) {
+  if (scrollToSection(sectionId)) {
+    return () => {};
+  }
+
+  const startedAt = performance.now();
+  let timerId = 0;
+
+  const attempt = () => {
+    if (scrollToSection(sectionId)) return;
+    if (performance.now() - startedAt < maxWaitMs) {
+      timerId = window.setTimeout(attempt, 60);
+    }
+  };
+
+  timerId = window.setTimeout(attempt, 60);
+  return () => window.clearTimeout(timerId);
 }

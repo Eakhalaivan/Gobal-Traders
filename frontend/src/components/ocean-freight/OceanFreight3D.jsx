@@ -25,6 +25,8 @@ import "./OceanFreight.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const MOBILE_STAGE_LABELS = ["Loading", "Depart", "Voyage", "Arrival", "Delivery"];
+
 function getStageIndexForProgress(progress) {
   for (let i = FCL_STAGES.length - 1; i >= 0; i -= 1) {
     if (progress >= FCL_STAGES[i].range[0]) {
@@ -55,17 +57,15 @@ function OceanSceneContent({
     [],
   );
 
-  const scratch = useMemo(
-    () => ({
-      shipPos: new THREE.Vector3(),
-      shipTangent: new THREE.Vector3(),
-      camTarget: new THREE.Vector3(),
-      lookTarget: new THREE.Vector3(),
-    }),
-    [],
-  );
+  const scratchRef = useRef({
+    shipPos: new THREE.Vector3(),
+    shipTangent: new THREE.Vector3(),
+    camTarget: new THREE.Vector3(),
+    lookTarget: new THREE.Vector3(),
+  });
 
   useFrame((state, delta) => {
+    const scratch = scratchRef.current;
     const p = THREE.MathUtils.clamp(progressRef.current, 0, 1);
 
     // 1. Vessel position & route-aligned heading (local bow is +Z, quay berth heading is +X -> PI/2)
@@ -152,6 +152,12 @@ function OceanSceneContent({
     } else {
       scratch.camTarget.set(17.4, 6.4, 11.8);
       scratch.lookTarget.set(17.2, 1.7, -2.4);
+    }
+
+    if (isMobile) {
+      scratch.camTarget.y += 1.4;
+      scratch.camTarget.z += 3.6;
+      scratch.lookTarget.y += 0.35;
     }
 
     const blend = animate ? 1 - Math.exp(-delta * 4.5) : 1;
@@ -403,8 +409,8 @@ export default function OceanFreight3D({ id = "maritime-voyage" }) {
                 <Compass className="h-3.5 w-3.5 text-[#d6a84f]" />
                 <span>{activeStage.tag}</span>
                 {activeStageIndex === 0 && (
-                  <span className="ml-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 text-[10px] tracking-wider text-sky-200">
-                    {loadedContainers}/3 FCL Loaded
+                  <span className="ml-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-1.5 py-0.5 text-[9px] tracking-wider text-sky-200">
+                    {loadedContainers}/3 FCL
                   </span>
                 )}
               </div>
@@ -453,7 +459,9 @@ export default function OceanFreight3D({ id = "maritime-voyage" }) {
                       <Anchor className="mr-1 inline h-2.5 w-2.5" />
                       0{stage.id}
                     </div>
-                    <div className="of3d-step-name">{stage.title}</div>
+                    <div className="of3d-step-name">
+                      {isMobile ? MOBILE_STAGE_LABELS[idx] : stage.title}
+                    </div>
                   </button>
                 );
               })}

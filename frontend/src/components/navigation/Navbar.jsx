@@ -92,7 +92,8 @@ function Navbar() {
   const useSolidNavy = scrolled || !isHeroRoute;
 
   return (
-    <motion.header
+    <>
+      <motion.header
       initial={prefersReducedMotion ? false : { y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -117,14 +118,14 @@ function Navbar() {
             onClick={(e) => handleSectionNavigate(e, "home")}
             className="flex shrink-0 items-center gap-2.5 text-white"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6A84F]/40 bg-gradient-to-br from-[#244B80] to-[#101C35] text-[#D6A84F] shadow-md">
-              <Globe size={22} aria-hidden="true" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6A84F]/40 bg-gradient-to-br from-[#244B80] to-[#101C35] text-[#D6A84F] shadow-md sm:h-10 sm:w-10">
+              <Globe size={20} aria-hidden="true" />
             </span>
             <div>
-              <span className="font-editorial block text-xl font-bold tracking-wide text-white sm:text-2xl">
+              <span className="font-editorial block text-lg font-bold tracking-wide text-white min-[360px]:text-xl sm:text-2xl">
                 Global<span className="text-[#D6A84F]">Trade</span>
               </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.26em] text-slate-300">
+              <span className="block text-[8px] font-semibold uppercase tracking-[0.18em] text-slate-300 min-[360px]:text-[9px] min-[360px]:tracking-[0.26em]">
                 Import &amp; Export
               </span>
             </div>
@@ -173,8 +174,9 @@ function Navbar() {
           </button>
         </div>
       </nav>
+      </motion.header>
 
-      {/* Mobile Single-Page Drawer */}
+      {/* Mobile Single-Page Drawer (rendered outside header so backdrop-blur/transform does not collapse fixed height) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -183,7 +185,7 @@ function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-[#091122]/98 px-6 py-6 backdrop-blur-xl lg:hidden"
+            className="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto overscroll-contain bg-[#091122]/98 px-6 py-6 backdrop-blur-xl lg:hidden"
           >
             <div className="mx-auto flex max-w-md flex-col gap-2.5">
               {SECTION_LINKS.map((item) => {
@@ -207,7 +209,7 @@ function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   );
 }
 

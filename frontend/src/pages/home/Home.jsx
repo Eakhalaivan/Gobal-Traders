@@ -18,10 +18,10 @@ function Home() {
       <main id="main-content" className="min-h-screen bg-[#F7F8FA] text-[#172033]">
         <HeroSection />
         <About embedded />
+        <ProductsShowcase />
         <KVFreightServices />
         <Import embedded />
         <Export embedded />
-        <ProductsShowcase />
         <OceanFreight3D id="maritime-voyage" />
         <WhyChooseUsSection />
         <ServicesSection />

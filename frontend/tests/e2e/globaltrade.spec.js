@@ -98,6 +98,35 @@ test.describe("GlobalTrade Website E2E", () => {
     await expect(voyageSection).toContainText("Loading at Origin");
   });
 
+  test("Truck container-loading animation section scrolls cleanly without errors", async ({
+    page,
+  }) => {
+    const pageErrors = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    await page.goto("/");
+    const freightSection = page.locator(".kv-freight-section");
+    await freightSection.scrollIntoViewIfNeeded();
+    await expect(freightSection).toBeVisible();
+    await expect(freightSection.locator(".kv-freight-video")).toBeVisible();
+
+    const box = await freightSection.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.height).toBeGreaterThan(1000);
+
+    // Scroll into the middle/end of the freight section and verify strip moves
+    await page.evaluate((scrollTarget) => {
+      window.scrollTo({ top: scrollTarget, behavior: "instant" });
+    }, Math.round(box.y + box.height * 0.65));
+    await page.waitForTimeout(350);
+
+    const transformVal = await freightSection
+      .locator(".kv-strip")
+      .evaluate((el) => getComputedStyle(el).transform);
+    expect(transformVal).not.toBe("none");
+    expect(pageErrors).toEqual([]);
+  });
+
   test("Logistics route renders 3D Ocean Freight section cleanly", async ({ page }) => {
     const pageErrors = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));

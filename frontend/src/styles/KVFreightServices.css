@@ -45,6 +45,7 @@
   height: 100vh;
   height: 100lvh;
   overflow: hidden;
+  contain: layout style paint;
   background: linear-gradient(
     to bottom,
     #fff 0,
@@ -61,6 +62,9 @@
   max-width: none;
   background: #fff;
   pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .kv-giant-letters {
@@ -71,9 +75,8 @@
   font-family: "Anton", Impact, sans-serif;
   font-size: calc(330 * var(--u));
   line-height: 0.8;
-  color: var(--kv-letters);
+  color: rgba(15, 23, 42, 0.08);
   white-space: nowrap;
-  mix-blend-mode: darken;
   pointer-events: none;
   user-select: none;
   will-change: transform;
@@ -218,6 +221,7 @@
   bottom: calc(36 * var(--u));
   transform: translateX(-50%) translateY(calc((1 - var(--kv-ph)) * 24px));
   opacity: var(--kv-ph);
+  will-change: transform, opacity;
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   padding: calc(9 * var(--u)) calc(20 * var(--u));
   border: 1px solid rgba(255, 255, 255, 0.32);

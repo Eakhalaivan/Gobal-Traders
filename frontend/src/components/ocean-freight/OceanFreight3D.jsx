@@ -160,7 +160,7 @@ function OceanSceneContent({
       scratch.lookTarget.y += 0.35;
     }
 
-    const blend = animate ? 1 - Math.exp(-delta * 4.5) : 1;
+    const blend = animate ? 1 - Math.exp(-delta * 6.0) : 1;
     state.camera.position.lerp(scratch.camTarget, blend);
     lookAtRef.current.lerp(scratch.lookTarget, blend);
     state.camera.lookAt(lookAtRef.current);
@@ -313,7 +313,7 @@ export default function OceanFreight3D({ id = "maritime-voyage" }) {
         trigger: sectionRef.current,
         start: "top top",
         end: "bottom bottom",
-        scrub: 1.0,
+        scrub: 1.2,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;

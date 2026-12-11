@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Globe } from "lucide-react";
 import GlobeCanvas from "../three/GlobeCanvas";
@@ -19,6 +19,7 @@ const PARTICLES = [
 
 function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [videoBlocked, setVideoBlocked] = useState(false);
   const heroRef = useRef(null);
   const bgVideoRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -37,7 +38,12 @@ function HeroSection() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          videoEl.play().catch(() => {});
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              setVideoBlocked(true);
+            });
+          }
         } else {
           videoEl.pause();
         }
@@ -60,7 +66,7 @@ function HeroSection() {
         style={prefersReducedMotion ? undefined : { y: photoParallaxY }}
         className="pointer-events-none absolute -inset-y-12 inset-x-0 overflow-hidden"
       >
-        {prefersReducedMotion ? (
+        {prefersReducedMotion || videoBlocked ? (
           <img
             src="/images/hero-port-bg.jpg"
             alt=""
@@ -73,9 +79,13 @@ function HeroSection() {
             muted
             loop
             playsInline
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
             preload="auto"
             poster="/images/hero-port-bg.jpg"
-            className="h-full w-full scale-105 object-cover object-center opacity-95 brightness-100 contrast-105"
+            onError={() => setVideoBlocked(true)}
+            className="hero-bg-video h-full w-full scale-105 object-cover object-center opacity-95 brightness-100 contrast-105"
           >
             <source src="/videos/hero-port-live.mp4" type="video/mp4" />
           </video>

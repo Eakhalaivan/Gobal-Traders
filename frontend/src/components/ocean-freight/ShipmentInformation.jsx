@@ -1,10 +1,10 @@
-import { Ship } from "lucide-react";
+/**import { Ship } from "lucide-react";
 import { DEMO_SHIPMENT } from "./oceanFreightData";
 
 /**
  * Compact live-updating shipment telemetry HUD paired with the 3D FCL voyage.
  * Uses DOM refs for high-frequency scroll updates without React re-renders.
- */
+ /
 function ShipmentInformation({
   statusRef,
   progressTextRef,
@@ -54,3 +54,4 @@ function ShipmentInformation({
 }
 
 export default ShipmentInformation;
+*/

@@ -1,4 +1,4 @@
-export const DEMO_SHIPMENT = {
+/**export const DEMO_SHIPMENT = {
   notice: "Simulated FCL Logistics Demo (Static Demonstration Data)",
   shipmentType: "FCL Ocean Freight",
   containerType: "40 FT High Cube",
@@ -75,3 +75,4 @@ export const VOYAGE_WAYPOINTS = [
 export const ORIGIN_QUAY_X = -17.2;
 export const DEST_QUAY_X = 17.2;
 export const BERTH_SHIP_Z = 1.2;
+*/

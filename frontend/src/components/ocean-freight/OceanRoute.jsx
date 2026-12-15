@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+/**import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { VOYAGE_WAYPOINTS } from "./oceanFreightData";
@@ -8,7 +8,7 @@ const ARROW_TS = [0.16, 0.3, 0.44, 0.58, 0.72, 0.86];
 /**
  * Curved Ocean Shipping Corridor with animated glowing blue route trail,
  * 3D directional chevron arrows, origin/destination beacons, and moving route marker.
- */
+ /*\/
 function OceanRoute({ progressRef, animate = true }) {
   const routeMeshRef = useRef(null);
   const arrowRefs = useRef([]);
@@ -135,16 +135,16 @@ function OceanRoute({ progressRef, animate = true }) {
 
   return (
     <group>
-      {/* Animated Glowing Blue Shipping Route Tube */}
+      {/* Animated Glowing Blue Shipping Route Tube *\/}
       <mesh ref={routeMeshRef} geometry={tubeGeo} material={routeShader} />
 
-      {/* Moving Glowing Route Indicator */}
+      {/* Moving Glowing Route Indicator *\/}
       <mesh ref={beaconRef}>
         <sphereGeometry args={[0.14, 12, 12]} />
         <meshBasicMaterial color="#E0F2FE" transparent opacity={0.9} toneMapped={false} />
       </mesh>
 
-      {/* Directional Arrows along Curved Ocean Route */}
+      {/* Directional Arrows along Curved Ocean Route *\/}
       {ARROW_TS.map((t, idx) => (
         <group
           key={`route-arrow-${t}`}
@@ -167,7 +167,7 @@ function OceanRoute({ progressRef, animate = true }) {
         </group>
       ))}
 
-      {/* Origin Port Marker (Chennai Port) */}
+      {/* Origin Port Marker (Chennai Port) *\/}
       <group position={originPos}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
           <ringGeometry args={[0.18, 0.3, 28]} />
@@ -179,7 +179,7 @@ function OceanRoute({ progressRef, animate = true }) {
         </mesh>
       </group>
 
-      {/* Destination Port Marker (Singapore Port) */}
+      {/* Destination Port Marker (Singapore Port) *\/}
       <group position={destPos}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
           <ringGeometry args={[0.18, 0.3, 28]} />
@@ -195,3 +195,4 @@ function OceanRoute({ progressRef, animate = true }) {
 }
 
 export default OceanRoute;
+*/

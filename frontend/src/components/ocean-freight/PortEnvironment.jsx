@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+/**import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -13,7 +13,7 @@ const YARD_COLORS = [
 
 /**
  * Shared 40ft corrugated-style shipping container geometry & materials.
- */
+ /
 export function ShippingContainerMesh({
   color = "#D6A84F",
   highlight = false,
@@ -33,7 +33,7 @@ export function ShippingContainerMesh({
           emissiveIntensity={highlight ? 0.45 : 0}
         />
       </mesh>
-      {/* Corner ISO Castings & Gold Seal Accent */}
+      {/* Corner ISO Castings & Gold Seal Accent /}
       <mesh position={[0, 0.225, 0]}>
         <boxGeometry args={[0.93, 0.018, 0.45]} />
         <meshStandardMaterial color="#0F172A" metalness={0.6} roughness={0.35} />
@@ -44,7 +44,7 @@ export function ShippingContainerMesh({
 
 /**
  * Reusable Articulated Terminal Container Truck (Cab + Flatbed Chassis + Wheels).
- */
+ /
 export function TerminalTruckMesh({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
@@ -52,22 +52,22 @@ export function TerminalTruckMesh({
 }) {
   return (
     <group position={position} rotation={rotation}>
-      {/* Cab */}
+      {/* Cab /}
       <mesh position={[0.56, 0.28, 0]} castShadow receiveShadow>
         <boxGeometry args={[0.38, 0.36, 0.44]} />
         <meshStandardMaterial color={cabColor} roughness={0.32} metalness={0.25} />
       </mesh>
-      {/* Windshield */}
+      {/* Windshield /}
       <mesh position={[0.755, 0.34, 0]}>
         <boxGeometry args={[0.02, 0.16, 0.36]} />
         <meshStandardMaterial color="#091122" metalness={0.85} roughness={0.12} />
       </mesh>
-      {/* Flatbed Chassis */}
+      {/* Flatbed Chassis /}
       <mesh position={[-0.22, 0.14, 0]} castShadow receiveShadow>
         <boxGeometry args={[1.18, 0.08, 0.42]} />
         <meshStandardMaterial color="#1E293B" metalness={0.45} roughness={0.5} />
       </mesh>
-      {/* Wheels */}
+      {/* Wheels /}
       {[
         [0.54, 0.09, 0.22],
         [0.54, 0.09, -0.22],
@@ -92,7 +92,7 @@ export function TerminalTruckMesh({
 
 /**
  * Instanced container yard stacks for high performance (single draw call per port).
- */
+ /
 function InstancedContainerYard({ originX, originZ }) {
   const meshRef = useRef(null);
   const count = 30;
@@ -136,7 +136,7 @@ function InstancedContainerYard({ originX, originZ }) {
 
 /**
  * Reusable Seaport Terminal Quay with Concrete Pier, Warehouse, Floodlights & Yard.
- */
+ /
 export function PortTerminal({
   centerX = -17.2,
   warehouseSide = -1,
@@ -145,23 +145,23 @@ export function PortTerminal({
 }) {
   return (
     <group>
-      {/* Main Concrete Deep-Water Quay Deck */}
+      {/* Main Concrete Deep-Water Quay Deck /}
       <mesh position={[centerX, 0.14, -4.8]} receiveShadow castShadow>
         <boxGeometry args={[12.5, 0.56, 8.6]} />
         <meshStandardMaterial color="#334155" roughness={0.85} metalness={0.08} />
       </mesh>
-      {/* Quay Coping & Safety Yellow/Gold Edge Line */}
+      {/* Quay Coping & Safety Yellow/Gold Edge Line /}
       <mesh position={[centerX, 0.43, -0.58]} receiveShadow>
         <boxGeometry args={[12.5, 0.03, 0.16]} />
         <meshStandardMaterial color="#D6A84F" roughness={0.5} />
       </mesh>
-      {/* Terminal Access Road Marking */}
+      {/* Terminal Access Road Marking /}
       <mesh position={[centerX, 0.43, -3.5]} receiveShadow>
         <boxGeometry args={[12.4, 0.02, 1.4]} />
         <meshStandardMaterial color="#1E293B" roughness={0.9} />
       </mesh>
 
-      {/* Rubber Dock Fenders & Mooring Bollards along Berth Edge */}
+      {/* Rubber Dock Fenders & Mooring Bollards along Berth Edge /}
       {[-4.2, -2.1, 0, 2.1, 4.2].map((dx) => (
         <group key={`bollard-${dx}`} position={[centerX + dx, 0.46, -0.72]}>
           <mesh castShadow>
@@ -175,7 +175,7 @@ export function PortTerminal({
         </group>
       ))}
 
-      {/* Terminal Logistics Warehouse Building */}
+      {/* Terminal Logistics Warehouse Building /}
       <group position={[centerX + warehouseSide * 4.1, 0.42, -6.9]}>
         <mesh position={[0, 0.65, 0]} castShadow receiveShadow>
           <boxGeometry args={[3.6, 1.3, 2.2]} />
@@ -185,7 +185,7 @@ export function PortTerminal({
           <boxGeometry args={[3.76, 0.1, 2.36]} />
           <meshStandardMaterial color="#101C35" metalness={0.35} roughness={0.45} />
         </mesh>
-        {/* Illuminated Warehouse Bay Doors */}
+        {/* Illuminated Warehouse Bay Doors /}
         {[-1.1, 0, 1.1].map((bx) => (
           <mesh key={`door-${bx}`} position={[bx, 0.42, 1.11]}>
             <boxGeometry args={[0.68, 0.72, 0.04]} />
@@ -198,7 +198,7 @@ export function PortTerminal({
         ))}
       </group>
 
-      {/* High-Mast Port Floodlight Towers */}
+      {/* High-Mast Port Floodlight Towers /}
       {[-4.8, 4.8].map((lx) => (
         <group key={`mast-${lx}`} position={[centerX + lx, 0.42, -7.8]}>
           <mesh position={[0, 1.8, 0]} castShadow>
@@ -212,7 +212,7 @@ export function PortTerminal({
         </group>
       ))}
 
-      {/* Secondary Background STS Crane for Seaport Realism */}
+      {/* Secondary Background STS Crane for Seaport Realism /}
       {showSecondaryCrane && (
         <group position={[centerX - warehouseSide * 3.4, 0.42, -1.6]}>
           <mesh position={[-0.65, 1.6, 0]} castShadow>
@@ -230,7 +230,7 @@ export function PortTerminal({
         </group>
       )}
 
-      {/* Instanced Container Yard Stacks */}
+      {/* Instanced Container Yard Stacks /}
       <InstancedContainerYard originX={centerX - warehouseSide * 1.1} originZ={-6.3} />
     </group>
   );
@@ -238,7 +238,7 @@ export function PortTerminal({
 
 /**
  * Large Continuous PBR Reflective Ocean Surface with Animated Multi-Wave Swells.
- */
+ /
 export function OceanWater({ animate = true, isMobile = false }) {
   const timeUniform = useRef({ value: 0 });
   const matRef = useRef(null);
@@ -313,3 +313,4 @@ export function OceanWater({ animate = true, isMobile = false }) {
     </mesh>
   );
 }
+  */

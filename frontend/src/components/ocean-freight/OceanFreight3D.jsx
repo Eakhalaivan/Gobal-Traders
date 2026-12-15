@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+/**import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
@@ -475,4 +475,9 @@ export default function OceanFreight3D({ id = "maritime-voyage" }) {
       </div>
     </section>
   );
+}
+*/
+
+export default function OceanFreight3D() {
+  return null;
 }

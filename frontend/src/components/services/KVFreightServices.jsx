@@ -312,7 +312,7 @@ function KVFreightServices() {
   }, []);
 
   return (
-    <div ref={trackRef} className="kv-freight-section">
+    <div ref={trackRef} id="services" className="kv-freight-section">
       <div className="kv-sticky-scene">
         <video
           ref={videoRef}

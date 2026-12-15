@@ -14,6 +14,7 @@ export function smoothScrollTo(targetOrY, { offset = 0, immediate = false } = {}
     window.__lenis.scrollTo(targetOrY, {
       offset,
       duration: 1.05,
+      force: true,
       easing: (t) => 1 - Math.pow(1 - t, 4),
     });
     return;
@@ -43,11 +44,26 @@ export function scrollToSection(sectionId) {
   const target = document.getElementById(id);
   if (!target) return false;
 
+  if (id === "home") {
+    smoothScrollTo(0);
+    if (window.location.pathname === "/") {
+      window.history.replaceState(null, "", "/");
+    }
+    return true;
+  }
+
+  if (typeof window !== "undefined" && window.__lenis) {
+    window.__lenis.resize();
+  }
+
   const header = document.querySelector("header") || document.querySelector("nav");
   const headerHeight = header ? header.offsetHeight : 80;
+  const isStickyTopSection = id === "services" || target.classList.contains("of3d-section");
   const top = Math.max(
     0,
-    window.scrollY + target.getBoundingClientRect().top - headerHeight + 2
+    window.scrollY +
+      target.getBoundingClientRect().top -
+      (isStickyTopSection ? 0 : headerHeight - 2)
   );
 
   smoothScrollTo(top);

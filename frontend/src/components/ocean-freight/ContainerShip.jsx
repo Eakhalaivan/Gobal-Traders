@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+/**import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -153,7 +153,7 @@ function createVesselHullGeometries() {
 
 /**
  * Instanced pre-loaded corrugated 40 FT container stacks (leaving Bay 1 open for 3 animated FCL slots).
- */
+ 
 function PreloadedDeckStacks({ bumpTex }) {
   const instRef = useRef(null);
   const items = useMemo(() => {
@@ -207,7 +207,7 @@ function PreloadedDeckStacks({ bumpTex }) {
  * Realistic Commercial Container Vessel with corrugated cargo stacks,
  * lashing bridges, bridge wings, navigation lights, lifeboats,
  * real-time sea pitch/roll/heave, bow spray, and Kelvin stern wake.
- */
+ 
 function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlotCount = 0 }) {
   const hullGeos = useMemo(() => createVesselHullGeometries(), []);
   const containerBumpTex = useMemo(() => createContainerCorrugationTexture(), []);
@@ -317,7 +317,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
   return (
     <group ref={shipRef}>
       <group ref={motionGroupRef}>
-        {/* Anti-Fouling Crimson Oxide Lower Hull + Submerged Bulbous Bow */}
+        {/* Anti-Fouling Crimson Oxide Lower Hull + Submerged Bulbous Bow /}
         <mesh geometry={hullGeos.lowerOxideGeo} position={[0, 0.14, 0]} castShadow receiveShadow>
           <meshStandardMaterial color="#8B1E24" roughness={0.52} metalness={0.16} />
         </mesh>
@@ -326,12 +326,12 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           <meshStandardMaterial color="#8B1E24" roughness={0.5} metalness={0.15} />
         </mesh>
 
-        {/* Waterline Boot-Topping Band */}
+        {/* Waterline Boot-Topping Band /}
         <mesh geometry={hullGeos.bootTopGeo} position={[0, 0.18, 0]}>
           <meshStandardMaterial color="#CBD5E1" roughness={0.4} metalness={0.2} />
         </mesh>
 
-        {/* Main Deep Navy Freeboard Hull + Gold Sheer Stripe */}
+        {/* Main Deep Navy Freeboard Hull + Gold Sheer Stripe /}
         <mesh geometry={hullGeos.mainNavyGeo} position={[0, 0.46, 0]} castShadow receiveShadow>
           <meshStandardMaterial color="#0C1B33" roughness={0.38} metalness={0.34} />
         </mesh>
@@ -344,12 +344,12 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           <meshStandardMaterial color="#D6A84F" metalness={0.55} roughness={0.28} />
         </mesh>
 
-        {/* Non-Slip Steel Main Deck (cleanly separated above mainNavyGeo to avoid z-fighting) */}
+        {/* Non-Slip Steel Main Deck (cleanly separated above mainNavyGeo to avoid z-fighting) /}
         <mesh geometry={hullGeos.mainDeckGeo} position={[0, 0.515, 0]} receiveShadow>
           <meshStandardMaterial map={deckTex} roughness={0.78} metalness={0.22} />
         </mesh>
 
-        {/* Raised Forecastle Bow Deck, Windlass & Anchors */}
+        {/* Raised Forecastle Bow Deck, Windlass & Anchors /}
         <mesh position={[0, 0.56, 2.04]} castShadow receiveShadow>
           <boxGeometry args={[0.74, 0.09, 0.62]} />
           <meshStandardMaterial color="#1E293B" roughness={0.72} metalness={0.25} />
@@ -365,7 +365,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           </mesh>
         ))}
 
-        {/* Steel Hatch Covers */}
+        {/* Steel Hatch Covers /}
         {[1.45, 0.85, 0.25, -0.35, -0.95].map((z) => (
           <mesh key={`hatch-${z}`} position={[0, 0.56, z]} receiveShadow>
             <boxGeometry args={[1.04, 0.045, 0.53]} />
@@ -373,7 +373,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           </mesh>
         ))}
 
-        {/* Lashing Bridges between Container Bays */}
+        {/* Lashing Bridges between Container Bays /}
         {[1.15, 0.55, -0.05, -0.65].map((lz) => (
           <group key={`lashing-${lz}`} position={[0, 0.72, lz]}>
             <mesh>
@@ -389,10 +389,10 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           </group>
         ))}
 
-        {/* Pre-Loaded Corrugated Cargo Stacks */}
+        {/* Pre-Loaded Corrugated Cargo Stacks /}
         <PreloadedDeckStacks bumpTex={containerBumpTex} />
 
-        {/* Locked FCL Containers placed by Stage 1 Loading */}
+        {/* Locked FCL Containers placed by Stage 1 Loading /}
         {VESSEL_FCL_SLOTS.slice(0, showDeckSlotCount).map((slot, idx) => (
           <mesh key={`fcl-slot-${idx}`} position={slot.pos} castShadow receiveShadow>
             <boxGeometry args={[0.42, 0.26, 0.52]} />
@@ -406,7 +406,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           </mesh>
         ))}
 
-        {/* Multi-Tiered Aft Accommodation & Navigation Bridge Superstructure */}
+        {/* Multi-Tiered Aft Accommodation & Navigation Bridge Superstructure/}
         <mesh position={[0, 0.86, -1.68]} castShadow receiveShadow>
           <boxGeometry args={[0.92, 0.68, 0.48]} />
           <meshStandardMaterial map={cabinTex} roughness={0.36} />
@@ -415,7 +415,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           <boxGeometry args={[0.84, 0.16, 0.38]} />
           <meshStandardMaterial color="#F8FAFC" roughness={0.3} />
         </mesh>
-        {/* Cantilevered Navigation Bridge Wings + Support Struts */}
+        {/* Cantilevered Navigation Bridge Wings + Support Struts /}
         <mesh position={[0, 1.39, -1.62]} castShadow>
           <boxGeometry args={[1.38, 0.12, 0.25]} />
           <meshStandardMaterial color="#FFFFFF" roughness={0.26} />
@@ -430,13 +430,13 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
             <meshStandardMaterial color="#CBD5E1" metalness={0.5} roughness={0.3} />
           </mesh>
         ))}
-        {/* Wraparound Tinted Bridge Windows */}
+        {/* Wraparound Tinted Bridge Windows /}
         <mesh position={[0, 1.4, -1.49]}>
           <boxGeometry args={[0.94, 0.062, 0.02]} />
           <meshStandardMaterial color="#091122" metalness={0.88} roughness={0.1} />
         </mesh>
 
-        {/* Port (Red) & Starboard (Green) Marine Navigation Lights */}
+        {/* Port (Red) & Starboard (Green) Marine Navigation Lights /}
         <mesh position={[0.695, 1.4, -1.58]}>
           <sphereGeometry args={[0.026, 8, 8]} />
           <meshBasicMaterial color="#EF4444" toneMapped={false} />
@@ -446,7 +446,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           <meshBasicMaterial color="#22C55E" toneMapped={false} />
         </mesh>
 
-        {/* Twin Orange Lifeboats on Port & Starboard Aft Davits */}
+        {/* Twin Orange Lifeboats on Port & Starboard Aft Davits /}
         {[-0.52, 0.52].map((lx) => (
           <mesh
             key={`lifeboat-${lx}`}
@@ -459,7 +459,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           </mesh>
         ))}
 
-        {/* Radar Mast, Twin Rotating Scanners, SATCOM Radome & Funnel */}
+        {/* Radar Mast, Twin Rotating Scanners, SATCOM Radome & Funnel /}
         <mesh position={[0, 1.62, -1.64]} castShadow>
           <cylinderGeometry args={[0.022, 0.038, 0.36, 8]} />
           <meshStandardMaterial color="#CBD5E1" metalness={0.65} roughness={0.25} />
@@ -484,7 +484,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           intensity={1.5}
         />
 
-        {/* Funnel Casing + Exhaust Pipes + Subtle Smoke Plume */}
+        {/* Funnel Casing + Exhaust Pipes + Subtle Smoke Plume /}
         <mesh position={[0, 1.12, -2.06]} rotation={[-0.14, 0, 0]} castShadow>
           <cylinderGeometry args={[0.12, 0.15, 0.48, 12]} />
           <meshStandardMaterial color="#D6A84F" metalness={0.35} roughness={0.35} />
@@ -498,7 +498,7 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
           <meshBasicMaterial color="#CBD5E1" transparent opacity={0.18} depthWrite={false} />
         </mesh>
 
-        {/* Dynamic Bow Spray Foam & Animated Kelvin Stern Wake */}
+        {/* Dynamic Bow Spray Foam & Animated Kelvin Stern Wake /}
         <mesh ref={bowFoamRef} position={[0, 0.04, 2.74]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.32, 16]} />
           <meshBasicMaterial color="#E0F2FE" transparent opacity={0} depthWrite={false} />
@@ -516,3 +516,4 @@ function ContainerShip({ shipRef, wakeIntensityRef, animate = true, showDeckSlot
 }
 
 export default ContainerShip;
+*/

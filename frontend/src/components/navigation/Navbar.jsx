@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Globe, Menu, X } from "lucide-react";
@@ -7,10 +7,9 @@ import { scrollToSection } from "../../utils/scrollToSection";
 const SECTION_LINKS = [
   { name: "Home", sectionId: "home" },
   { name: "About", sectionId: "about" },
+  { name: "Products", sectionId: "products" },
   { name: "Import", sectionId: "import" },
   { name: "Export", sectionId: "export" },
-  { name: "Products", sectionId: "products" },
-  { name: "Services", sectionId: "services" },
   { name: "Contact", sectionId: "contact" },
 ];
 
@@ -23,6 +22,8 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const programmaticTargetRef = useRef(null);
+  const programmaticTimerRef = useRef(0);
 
   const isHomeRoute = location.pathname === "/";
 
@@ -45,15 +46,21 @@ function Navbar() {
     if (!isHomeRoute) return;
 
     const updateActiveSection = () => {
+      if (programmaticTargetRef.current) {
+        return;
+      }
+
       const header = document.querySelector("header");
       const offset = (header ? header.offsetHeight : 80) + 100;
 
       let currentId = SECTION_LINKS[0].sectionId;
+      let bestTop = -Infinity;
       for (const item of SECTION_LINKS) {
         const el = document.getElementById(item.sectionId);
         if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= offset) {
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset && top > bestTop) {
+          bestTop = top;
           currentId = item.sectionId;
         }
       }
@@ -66,6 +73,9 @@ function Navbar() {
     return () => {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
+      if (programmaticTimerRef.current) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
     };
   }, [isHomeRoute]);
 
@@ -82,7 +92,19 @@ function Navbar() {
     setMenuOpen(false);
 
     if (isHomeRoute && scrollToSection(sectionId)) {
+      if (programmaticTimerRef.current) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
+      programmaticTargetRef.current = sectionId;
       setActiveSection(sectionId);
+      programmaticTimerRef.current = window.setTimeout(() => {
+        programmaticTargetRef.current = null;
+      }, 1150);
+      return;
+    }
+
+    if (sectionId === "services") {
+      navigate("/services");
       return;
     }
 
@@ -138,12 +160,12 @@ function Navbar() {
                 ? activeSection === link.sectionId
                 : location.pathname === `/${link.sectionId}`;
               return (
-                <li key={link.sectionId}>
+                <li key={link.sectionId} className="flex items-center">
                   <a
                     href={`#${link.sectionId}`}
                     aria-current={active ? "page" : undefined}
                     onClick={(e) => handleSectionNavigate(e, link.sectionId)}
-                    className={`relative inline-flex items-center px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                    className={`relative inline-flex items-center whitespace-nowrap px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                       active ? "text-[#E4C076]" : "text-slate-100 hover:text-[#D6A84F]"
                     }`}
                   >
@@ -168,7 +190,7 @@ function Navbar() {
             aria-controls={mobileMenuId}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white lg:hidden"
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>

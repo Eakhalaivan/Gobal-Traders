@@ -1,9 +1,9 @@
-import { DEST_QUAY_X } from "./oceanFreightData";
+/**import { DEST_QUAY_X } from "./oceanFreightData";
 import { PortTerminal } from "./PortEnvironment";
 
 /**
  * Destination Port Terminal (Singapore Port) receiving the arriving FCL vessel.
- */
+ *\/
 function DestinationPort() {
   return (
     <group>
@@ -17,4 +17,4 @@ function DestinationPort() {
   );
 }
 
-export default DestinationPort;
+export default DestinationPort;*/

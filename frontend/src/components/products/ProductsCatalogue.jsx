@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { ArrowUpDown, Package } from "lucide-react";
+import { ArrowUpDown, ChevronDown, Package } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTradeStore } from "../../hooks/useTradeStore";
 import { smoothScrollTo } from "../../utils/scrollToSection";
@@ -77,13 +77,20 @@ function ProductsCatalogue({
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
-    if (embedded && sectionRef.current) {
-      const header = document.querySelector("header") || document.querySelector("nav");
-      const offset = header ? header.offsetHeight : 80;
-      smoothScrollTo(sectionRef.current, { offset: -offset + 4 });
-    } else {
-      smoothScrollTo(220);
-    }
+    window.requestAnimationFrame(() => {
+      if (embedded && sectionRef.current) {
+        if (window.__lenis) window.__lenis.resize();
+        const header = document.querySelector("header") || document.querySelector("nav");
+        const headerHeight = header ? header.offsetHeight : 80;
+        const top = Math.max(
+          0,
+          window.scrollY + sectionRef.current.getBoundingClientRect().top - headerHeight + 24
+        );
+        smoothScrollTo(top);
+      } else {
+        smoothScrollTo(220);
+      }
+    });
   };
 
   return (
@@ -92,7 +99,7 @@ function ProductsCatalogue({
       ref={sectionRef}
       className={`scroll-mt-20 relative overflow-hidden ${
         embedded
-          ? "bg-stone-50 px-6 py-24 text-[#172033]"
+          ? "bg-stone-50 px-6 pt-10 pb-20 text-[#172033] sm:pt-12 sm:pb-24"
           : "mx-auto max-w-7xl px-6 py-12 text-[#172033]"
       }`}
     >
@@ -137,30 +144,39 @@ function ProductsCatalogue({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <label
-              htmlFor={`catalog-sort-${id}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101C35]"
-            >
-              <ArrowUpDown size={14} className="text-[#B98B32]" aria-hidden="true" />
-              Sort:
-            </label>
-            <select
-              id={`catalog-sort-${id}`}
-              value={sortBy}
-              onChange={(e) => {
-                setSortBy(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="rounded-xl border border-[#E7DCCB] bg-white px-3.5 py-2 text-xs font-semibold text-[#101C35]"
-            >
-              <option value="default">Default Order</option>
-              <option value="name-asc">Product Name (A–Z)</option>
-              <option value="name-desc">Product Name (Z–A)</option>
-              <option value="packing">Packing Format</option>
-            </select>
+          <div className="flex flex-wrap items-center justify-between gap-3 lg:justify-end">
+            <div className="flex items-center gap-2.5">
+              <label
+                htmlFor={`catalog-sort-${id}`}
+                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#101C35]"
+              >
+                <ArrowUpDown size={14} className="text-[#B98B32]" aria-hidden="true" />
+                <span>Sort:</span>
+              </label>
+              <div className="relative inline-flex items-center">
+                <select
+                  id={`catalog-sort-${id}`}
+                  value={sortBy}
+                  onChange={(e) => {
+                    setSortBy(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="h-10 appearance-none rounded-xl border border-[#E7DCCB] bg-white pl-3.5 pr-9 text-xs font-semibold text-[#101C35] shadow-xs transition focus:border-[#D6A84F] focus:outline-none"
+                >
+                  <option value="default">Default Order</option>
+                  <option value="name-asc">Product Name (A–Z)</option>
+                  <option value="name-desc">Product Name (Z–A)</option>
+                  <option value="packing">Packing Format</option>
+                </select>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 text-[#101C35]/70"
+                />
+              </div>
+            </div>
 
-            <p className="text-xs font-semibold text-slate-600">
+            <p className="whitespace-nowrap text-xs font-semibold text-slate-600">
               Showing {paginatedProducts.length} of {filteredAndSorted.length} item(s)
             </p>
           </div>

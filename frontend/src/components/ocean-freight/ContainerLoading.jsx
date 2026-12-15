@@ -1,4 +1,4 @@
-import { useRef } from "react";
+/**import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { ORIGIN_QUAY_X } from "./oceanFreightData";
@@ -15,7 +15,7 @@ const LOAD_CONTAINERS = [
  * Terminal truck enters Chennai Port, STS gantry crane lowers spreader,
  * hoists 40ft FCL containers sequentially, traverses over docked ship,
  * and lowers & locks them onto the vessel bay.
- */
+ *//** 
 function ContainerLoading({ progressRef, onLoadedCountChange }) {
   const truckRef = useRef(null);
   const trolleyRef = useRef(null);
@@ -147,9 +147,9 @@ function ContainerLoading({ progressRef, onLoadedCountChange }) {
 
   return (
     <group>
-      {/* Origin Port STS Gantry Crane Frame straddling Quay Apron & Ship */}
+      {/* Origin Port STS Gantry Crane Frame straddling Quay Apron & Ship }
       <group position={[ORIGIN_QUAY_X + 0.35, 0.42, -1.6]}>
-        {/* Four Steel Legs */}
+        {/* Four Steel Legs }
         {[
           [-1.05, -1.3],
           [1.05, -1.3],
@@ -161,19 +161,19 @@ function ContainerLoading({ progressRef, onLoadedCountChange }) {
             <meshStandardMaterial color="#1E3A8A" roughness={0.42} metalness={0.35} />
           </mesh>
         ))}
-        {/* Horizontal Boom Beam extending over ocean vessel */}
+        {/* Horizontal Boom Beam extending over ocean vessel /}
         <mesh position={[0, 3.55, 0.7]} castShadow>
           <boxGeometry args={[2.35, 0.28, 6.8]} />
           <meshStandardMaterial color="#D6A84F" roughness={0.38} metalness={0.3} />
         </mesh>
-        {/* Operator Cabin */}
+        {/* Operator Cabin /}
         <mesh position={[0, 3.3, 0.5]}>
           <boxGeometry args={[0.45, 0.32, 0.55]} />
           <meshStandardMaterial color="#F8FAFC" roughness={0.3} />
         </mesh>
       </group>
 
-      {/* Animated Trolley, Hoist Cables & Spreader */}
+      {/* Animated Trolley, Hoist Cables & Spreader /}
       <mesh ref={trolleyRef} castShadow>
         <boxGeometry args={[0.85, 0.16, 0.56]} />
         <meshStandardMaterial color="#0F172A" metalness={0.6} roughness={0.3} />
@@ -191,12 +191,12 @@ function ContainerLoading({ progressRef, onLoadedCountChange }) {
         <meshStandardMaterial color="#EAB308" roughness={0.35} metalness={0.4} />
       </mesh>
 
-      {/* Terminal Container Truck */}
+      {/* Terminal Container Truck /}
       <group ref={truckRef}>
         <TerminalTruckMesh cabColor="#F8FAFC" />
       </group>
 
-      {/* Active Moving 40 FT FCL Container with Cyan Operational Highlight */}
+      {/* Active Moving 40 FT FCL Container with Cyan Operational Highlight }
       <group ref={activeBoxRef}>
         <ShippingContainerMesh color="#D6A84F" highlight />
       </group>
@@ -205,3 +205,4 @@ function ContainerLoading({ progressRef, onLoadedCountChange }) {
 }
 
 export default ContainerLoading;
+*/

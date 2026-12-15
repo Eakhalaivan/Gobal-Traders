@@ -1,4 +1,4 @@
-import { useRef } from "react";
+/**import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { DEST_QUAY_X } from "./oceanFreightData";
@@ -9,7 +9,7 @@ import { ShippingContainerMesh, TerminalTruckMesh } from "./PortEnvironment";
  * Destination port STS gantry crane lifts the 40ft FCL container from the
  * docked ship, lowers it onto the waiting delivery truck, and the truck drives
  * smoothly along the terminal road to the distribution warehouse.
- */
+ *\/
 function ContainerUnloading({ progressRef }) {
   const trolleyRef = useRef(null);
   const spreaderRef = useRef(null);
@@ -126,7 +126,7 @@ function ContainerUnloading({ progressRef }) {
 
   return (
     <group>
-      {/* Destination Port Unloading STS Gantry Crane */}
+      {/* Destination Port Unloading STS Gantry Crane *\/}
       <group position={[craneX, 0.42, -1.6]}>
         {[
           [-1.05, -1.3],
@@ -145,7 +145,7 @@ function ContainerUnloading({ progressRef }) {
         </mesh>
       </group>
 
-      {/* Moving Trolley, Cables & Spreader */}
+      {/* Moving Trolley, Cables & Spreader *\/}
       <mesh ref={trolleyRef} castShadow>
         <boxGeometry args={[0.85, 0.16, 0.56]} />
         <meshStandardMaterial color="#0F172A" metalness={0.6} roughness={0.3} />
@@ -163,12 +163,12 @@ function ContainerUnloading({ progressRef }) {
         <meshStandardMaterial color="#EAB308" roughness={0.35} metalness={0.4} />
       </mesh>
 
-      {/* Container hoisted by crane */}
+      {/* Container hoisted by crane *\/}
       <group ref={craneBoxRef}>
         <ShippingContainerMesh color="#D6A84F" highlight />
       </group>
 
-      {/* Delivery Truck + Delivered Container */}
+      {/* Delivery Truck + Delivered Container *\/}
       <group ref={truckGroupRef}>
         <TerminalTruckMesh cabColor="#E2E8F0" />
         <group ref={truckBoxRef} position={[-0.15, 0.41, 0]}>
@@ -176,7 +176,7 @@ function ContainerUnloading({ progressRef }) {
         </group>
       </group>
 
-      {/* Delivery Completion Gold Beacon above Warehouse */}
+      {/* Delivery Completion Gold Beacon above Warehouse *\/}
       <mesh
         ref={deliveredBeaconRef}
         position={[DEST_QUAY_X + 4.1, 2.35, -6.9]}
@@ -190,3 +190,4 @@ function ContainerUnloading({ progressRef }) {
 }
 
 export default ContainerUnloading;
+*/
